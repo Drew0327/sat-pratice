@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Practice Test 2026</title>
+<style>
+:root{--blue:#1e40af;--lb:#3b82f6;--dark:#1e293b;--gray:#64748b;--bg:#f1f5f9;--border:#e2e8f0;--green:#16a34a;--red:#dc2626;--yellow:#ca8a04;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--dark);min-height:100vh;}
+.screen{display:none;} .screen.active{display:block;}
+.hdr{background:var(--blue);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+.hdr h2{font-size:1rem;font-weight:600;} .hdr .sub{font-size:.72rem;opacity:.8;margin-bottom:2px;}
+.hdr .calc-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:3px 10px;font-size:.72rem;font-weight:600;letter-spacing:.04em;}
+.timer{background:#fff;color:var(--blue);padding:6px 16px;border-radius:20px;font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums;}
+.timer.warn{background:#fef2f2;color:var(--red);}
+.pbar{height:4px;background:#dbeafe;} .pbar-fill{height:100%;background:var(--lb);transition:width .3s;}
+.card{background:#fff;border-radius:16px;padding:44px;box-shadow:0 4px 24px rgba(0,0,0,.08);}
+.intro-wrap{max-width:680px;margin:56px auto;padding:0 16px;}
+.logo{font-size:2.4rem;font-weight:800;color:var(--blue);letter-spacing:-1px;} .logo span{color:var(--lb);}
+.tagline{color:var(--gray);font-size:1.05rem;margin:6px 0 28px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+.ic{background:var(--bg);border-radius:10px;padding:14px 16px;}
+.ic .lbl{font-size:.72rem;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+.ic .val{font-size:1.1rem;font-weight:700;}
+.mod-list{background:var(--bg);border-radius:10px;padding:16px 20px;margin-bottom:24px;}
+.mod-list .ml-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray);margin-bottom:10px;}
+.mod-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem;}
+.mod-item:last-child{border-bottom:none;}
+.mod-item .mi-name{font-weight:600;}
+.mod-item .mi-detail{color:var(--gray);font-size:.82rem;}
+.radios{display:flex;gap:12px;margin-bottom:24px;}
+.ro{flex:1;border:2px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all .15s;}
+.ro:has(input:checked){border-color:var(--blue);background:#eff6ff;}
+.ro input{margin-right:6px;} .ro .ot{font-weight:600;font-size:.95rem;} .ro .od{font-size:.78rem;color:var(--gray);margin-top:2px;}
+.mode-label{font-weight:600;margin-bottom:10px;display:block;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer;border:none;transition:all .15s;}
+.btn-p{background:var(--blue);color:#fff;width:100%;justify-content:center;padding:14px;font-size:1rem;}
+.btn-p:hover{background:#1d3a9e;}
+.btn-s{background:#fff;color:var(--blue);border:2px solid var(--blue);}
+.btn-s:hover{background:#eff6ff;}
+.ql{max-width:900px;margin:0 auto;padding:28px 20px;}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.qnum{font-weight:700;font-size:.85rem;color:var(--blue);background:#dbeafe;padding:4px 12px;border-radius:20px;}
+.qcat{font-size:.78rem;color:var(--gray);}
+.qcard{background:#fff;border-radius:12px;padding:28px 32px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:18px;}
+.plbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--lb);margin-bottom:6px;}
+.passage{background:#f8fafc;border-left:4px solid var(--lb);padding:18px 22px;border-radius:0 8px 8px 0;margin-bottom:22px;font-size:.93rem;line-height:1.8;color:#334155;white-space:pre-wrap;}
+.qtext{font-size:.98rem;line-height:1.65;margin-bottom:22px;font-weight:500;}
+.opts{display:flex;flex-direction:column;gap:10px;}
+.opt{display:flex;align-items:flex-start;gap:14px;padding:13px 16px;border:2px solid var(--border);border-radius:10px;cursor:pointer;transition:all .15s;background:#fff;}
+.opt:hover{border-color:var(--lb);background:#f0f9ff;}
+.opt.sel{border-color:var(--blue);background:#eff6ff;}
+.ol{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0;color:var(--gray);}
+.opt.sel .ol{background:var(--blue);border-color:var(--blue);color:#fff;}
+.otext{line-height:1.5;font-size:.93rem;padding-top:3px;}
+.qnav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:4px;}
+.dots{display:flex;gap:5px;flex-wrap:wrap;max-width:420px;}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);background:#fff;cursor:pointer;font-size:.67rem;font-weight:700;color:var(--gray);display:flex;align-items:center;justify-content:center;transition:all .1s;}
+.dot.ans{background:var(--lb);border-color:var(--lb);color:#fff;}
+.dot.cur{border-color:var(--blue);color:var(--blue);}
+.dot.ans.cur{background:var(--blue);border-color:var(--blue);color:#fff;}
+.break-wrap{max-width:540px;margin:72px auto;padding:0 16px;}
+.break-wrap .card{text-align:center;}
+.bi{font-size:3rem;margin-bottom:14px;}
+.break-wrap h2{font-size:1.65rem;margin-bottom:10px;}
+.break-wrap p{color:var(--gray);margin-bottom:24px;line-height:1.6;}
+.bstats{background:#f0f9ff;border-radius:10px;padding:16px 20px;margin-bottom:24px;text-align:left;font-size:.93rem;line-height:1.9;}
+.bstats .sl{font-size:.72rem;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.res-wrap{max-width:820px;margin:36px auto;padding:0 16px 60px;}
+.score-hdr{background:#fff;border-radius:16px;padding:36px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.08);margin-bottom:20px;}
+.tscore{font-size:4.5rem;font-weight:800;color:var(--blue);line-height:1;}
+.slabel{color:var(--gray);font-size:1rem;margin-bottom:22px;}
+.sbreak{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+.ss{background:var(--bg);border-radius:12px;padding:18px 28px;text-align:center;min-width:175px;}
+.ss .sv{font-size:2.2rem;font-weight:800;} .ss .sn{font-size:.78rem;color:var(--gray);margin-top:6px;}
+.sbar{height:7px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin:8px 0 4px;}
+.sbar-f{height:100%;background:var(--lb);border-radius:4px;transition:width 1.2s ease-out;}
+.perf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.perf-card{background:#fff;border-radius:10px;padding:16px 18px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.perf-card .pc-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray);margin-bottom:8px;}
+.perf-row{display:flex;justify-content:space-between;font-size:.88rem;padding:4px 0;border-bottom:1px solid var(--border);}
+.perf-row:last-child{border-bottom:none;}
+.perf-row .pr-cat{color:var(--dark);} .perf-row .pr-score{font-weight:700;}
+.rev-sec{background:#fff;border-radius:12px;padding:22px 26px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:14px;}
+.rev-sec .rev-hdr{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding-bottom:14px;border-bottom:2px solid var(--border);margin-bottom:14px;}
+.rev-sec h3{font-size:1rem;}
+.rev-toggle{font-size:.82rem;color:var(--lb);font-weight:600;}
+.rev-body{} .rev-body.hidden{display:none;}
+.ritem{padding:14px 0;border-bottom:1px solid var(--border);}
+.ritem:last-child{border-bottom:none;}
+.rih{display:flex;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:6px;}
+.rqn{font-weight:700;font-size:.78rem;color:var(--gray);}
+.badge{padding:2px 10px;border-radius:20px;font-size:.7rem;font-weight:700;}
+.bc{background:#dcfce7;color:var(--green);} .bw{background:#fee2e2;color:var(--red);} .bsk{background:#fef3c7;color:var(--yellow);}
+.rqt{font-size:.86rem;color:var(--dark);margin-bottom:8px;line-height:1.5;}
+.rans{font-size:.83rem;display:flex;gap:16px;flex-wrap:wrap;margin-bottom:6px;}
+.ry{color:var(--red);} .ry.ok{color:var(--green);} .rc{color:var(--green);font-weight:600;}
+.explain{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;font-size:.82rem;color:#78350f;line-height:1.6;margin-top:6px;}
+.explain strong{color:#92400e;}
+/* STUDY GUIDE */
+.guide-wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px;}
+.guide-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.guide-hdr h1{font-size:1.5rem;font-weight:800;color:var(--blue);}
+.guide-tabs{display:flex;gap:8px;background:var(--bg);border-radius:10px;padding:6px;margin-bottom:24px;}
+.gtab{flex:1;text-align:center;padding:10px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--gray);transition:all .15s;border:none;background:transparent;}
+.gtab.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.guide-panel{display:none;} .guide-panel.active{display:block;}
+.gsec{background:#fff;border-radius:12px;padding:22px 26px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:16px;}
+.gsec-title{font-size:1.05rem;font-weight:700;color:var(--dark);margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.gsec-sub{font-size:.78rem;color:var(--lb);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;}
+.gsec-body{font-size:.9rem;line-height:1.75;color:#374151;}
+.gsec-body h4{font-size:.85rem;font-weight:700;color:var(--dark);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em;}
+.tip-box{background:#eff6ff;border-left:4px solid var(--lb);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0;font-size:.88rem;color:#1e3a8a;line-height:1.6;}
+.warn-box{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0;font-size:.88rem;color:#78350f;line-height:1.6;}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:10px 0;}
+.formula-card{background:var(--bg);border-radius:8px;padding:12px 14px;}
+.formula-card .fc-name{font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--gray);margin-bottom:4px;}
+.formula-card .fc-val{font-size:.95rem;font-weight:600;color:var(--dark);}
+.trans-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;}
+.trans-card{background:var(--bg);border-radius:8px;padding:10px 14px;}
+.trans-card .tc-type{font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--gray);margin-bottom:4px;}
+.trans-card .tc-words{font-size:.85rem;color:var(--dark);line-height:1.6;}
+.step-list{list-style:none;counter-reset:steps;}
+.step-list li{counter-increment:steps;display:flex;gap:12px;margin-bottom:10px;font-size:.88rem;}
+.step-list li::before{content:counter(steps);background:var(--blue);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;margin-top:1px;}
+.rule-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.85rem;}
+.rule-table th{background:var(--bg);padding:8px 12px;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gray);border-bottom:2px solid var(--border);}
+.rule-table td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+.rule-table tr:last-child td{border-bottom:none;}
+.rule-table .example{font-style:italic;color:var(--gray);}
+.trig-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.85rem;text-align:center;}
+.trig-table th,.trig-table td{padding:7px 12px;border:1px solid var(--border);}
+.trig-table th{background:var(--bg);font-weight:600;}
+@media(max-width:600px){
+  .grid2{grid-template-columns:1fr;}
+  .qcard{padding:18px 16px;}
+  .tscore{font-size:3rem;}
+  .radios{flex-direction:column;}
+  .perf-grid{grid-template-columns:1fr;}
+  .sbreak{flex-direction:column;align-items:center;}
+  .trans-grid{grid-template-columns:1fr;}
+  .formula-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="screen-intro" class="screen active">
+<div class="intro-wrap">
+<div class="card">
+  <div class="logo">SAT<span>®</span></div>
+  <div class="tagline">Full-Length Practice Test · 2026 Digital SAT Format</div>
+  <div class="grid2">
+    <div class="ic"><div class="lbl">Total Questions</div><div class="val">98 Questions</div></div>
+    <div class="ic"><div class="lbl">Total Time</div><div class="val">~2 hrs 14 min</div></div>
+    <div class="ic"><div class="lbl">Score Range</div><div class="val">400–1600</div></div>
+    <div class="ic"><div class="lbl">Sections</div><div class="val">4 Modules</div></div>
+  </div>
+  <div class="mod-list">
+    <div class="ml-title">Test Structure</div>
+    <div class="mod-item"><span class="mi-name">Module 1 — Reading &amp; Writing</span><span class="mi-detail">27 questions · 32 min</span></div>
+    <div class="mod-item"><span class="mi-name">Module 2 — Reading &amp; Writing</span><span class="mi-detail">27 questions · 32 min</span></div>
+    <div class="mod-item" style="color:var(--yellow)"><span class="mi-name">10-Minute Break</span><span class="mi-detail"></span></div>
+    <div class="mod-item"><span class="mi-name">Module 1 — Math</span><span class="mi-detail">22 questions · 35 min · No Calculator</span></div>
+    <div class="mod-item"><span class="mi-name">Module 2 — Math</span><span class="mi-detail">22 questions · 35 min · Calculator OK</span></div>
+  </div>
+  <span class="mode-label">Select Mode</span>
+  <div class="radios">
+    <label class="ro"><input type="radio" name="mode" value="timed" checked><div class="ot">Timed</div><div class="od">Real test conditions with countdown timers</div></label>
+    <label class="ro"><input type="radio" name="mode" value="practice"><div class="ot">Practice</div><div class="od">No time limit — work at your own pace</div></label>
+  </div>
+  <button class="btn btn-p" onclick="startTest()">Begin Test →</button>
+  <button class="btn btn-s" onclick="showScreen('guide')" style="width:100%;justify-content:center;margin-top:10px">📚 Study Guide</button>
+</div>
+</div>
+</div>
+
+<!-- MODULE SCREENS (shared template, populated by JS) -->
+<div id="screen-mod" class="screen">
+  <div class="hdr" id="mod-hdr">
+    <div><div class="sub" id="mod-sub">Module 1</div><h2 id="mod-title">Reading and Writing</h2></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="calc-badge" id="calc-badge" style="display:none">CALCULATOR</span>
+      <div id="mod-timer" class="timer">32:00</div>
+      <button onclick="if(confirm('Go back to home? Your progress will be lost.'))location.reload();" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:5px 12px;font-size:.78rem;font-weight:600;cursor:pointer;">⌂ Home</button>
+    </div>
+  </div>
+  <div class="pbar"><div id="mod-prog" class="pbar-fill" style="width:0%"></div></div>
+  <div class="ql">
+    <div class="qmeta"><span id="mod-qnum" class="qnum">Question 1 of 27</span><span id="mod-qcat" class="qcat"></span></div>
+    <div class="qcard">
+      <div id="mod-pc"><div class="plbl" id="mod-plbl">Passage</div><div id="mod-pt" class="passage"></div></div>
+      <div id="mod-qt" class="qtext"></div>
+      <div id="mod-opts" class="opts"></div>
+      <div id="mod-explain" style="margin-top:14px"></div>
+    </div>
+    <div class="qnav">
+      <div id="mod-dots" class="dots"></div>
+      <div style="display:flex;gap:10px;flex-shrink:0">
+        <button class="btn btn-s" id="mod-prev" onclick="navQ(-1)">← Prev</button>
+        <button class="btn btn-p" id="mod-next" style="width:auto;padding:12px 20px" onclick="navQ(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BREAK SCREENS -->
+<div id="screen-break" class="screen">
+<div class="break-wrap">
+<div class="card" id="break-card">
+  <div class="bi" id="break-icon">☕</div>
+  <h2 id="break-title">Module Complete!</h2>
+  <p id="break-msg">Take a short break if needed, then continue.</p>
+  <div class="bstats"><div class="sl">Progress</div><div id="break-stats"></div></div>
+  <button class="btn btn-p" id="break-btn" onclick="continueFromBreak()">Continue →</button>
+</div>
+</div>
+</div>
+
+<!-- RESULTS -->
+<div id="screen-results" class="screen">
+<div class="res-wrap">
+  <div class="score-hdr">
+    <div style="font-size:.8rem;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Your SAT Score</div>
+    <div id="tscore" class="tscore">—</div>
+    <div class="slabel">out of 1600</div>
+    <div class="sbreak">
+      <div class="ss"><div id="rw-sv" class="sv" style="color:var(--blue)">—</div><div class="sbar"><div id="rw-sb" class="sbar-f" style="width:0%"></div></div><div class="sn">Reading &amp; Writing (200–800)</div></div>
+      <div class="ss"><div id="m-sv" class="sv" style="color:var(--blue)">—</div><div class="sbar"><div id="m-sb" class="sbar-f" style="width:0%"></div></div><div class="sn">Math (200–800)</div></div>
+    </div>
+  </div>
+  <div class="perf-grid" id="perf-grid"></div>
+  <div id="rev-rw1" class="rev-sec"></div>
+  <div id="rev-rw2" class="rev-sec"></div>
+  <div id="rev-m1" class="rev-sec"></div>
+  <div id="rev-m2" class="rev-sec"></div>
+  <div style="text-align:center;margin-top:20px">
+    <button class="btn btn-p" style="width:auto;display:inline-flex" onclick="location.reload()">Retake Test</button>
+  </div>
+</div>
+</div>
+
+<!-- STUDY GUIDE SCREEN -->
+<div id="screen-guide" class="screen">
+<div class="guide-wrap">
+  <div class="guide-hdr">
+    <h1>📚 SAT Study Guide — 2026</h1>
+    <button class="btn btn-s" onclick="showScreen('intro')" style="width:auto">← Back to Test</button>
+  </div>
+  <div class="guide-tabs">
+    <button class="gtab active" onclick="switchTab('rw')">📖 Reading &amp; Writing</button>
+    <button class="gtab" onclick="switchTab('math')">🔢 Math</button>
+    <button class="gtab" onclick="switchTab('strategy')">🎯 Test Strategy</button>
+  </div>
+
+  <!-- R&W PANEL -->
+  <div id="guide-rw" class="guide-panel active">
+
+    <div class="gsec">
+      <div class="gsec-title">📖 Reading &amp; Writing — Overview</div>
+      <div class="gsec-sub">54 questions across 2 modules · 32 minutes each</div>
+      <div class="gsec-body">
+        The R&amp;W section tests four skill areas. Each passage is short (50–150 words) with exactly one question — so every question is self-contained.
+        <div class="formula-grid" style="margin-top:12px">
+          <div class="formula-card"><div class="fc-name">Craft &amp; Structure</div><div class="fc-val">~28% of questions</div></div>
+          <div class="formula-card"><div class="fc-name">Information &amp; Ideas</div><div class="fc-val">~26% of questions</div></div>
+          <div class="formula-card"><div class="fc-name">Std. English Conventions</div><div class="fc-val">~26% of questions</div></div>
+          <div class="formula-card"><div class="fc-name">Expression of Ideas</div><div class="fc-val">~20% of questions</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">🔤 Words in Context</div>
+      <div class="gsec-sub">Craft &amp; Structure · ~4 questions per module</div>
+      <div class="gsec-body">
+        A word or phrase is blanked out. You choose the most logical and precise replacement.
+        <h4>Strategy</h4>
+        <ul class="step-list">
+          <li>Read the full sentence AND the sentences around it — context clues are everything.</li>
+          <li>Cover the blank and predict your own word before looking at the options.</li>
+          <li>Eliminate answers that are opposites of what the context demands.</li>
+          <li>Watch for tone: a scientific paper "elucidates" (clarifies), it doesn't "dismisses."</li>
+        </ul>
+        <div class="tip-box">💡 <strong>Tip:</strong> The SAT tests precise vocabulary. "Mixed" reception is different from "hostile" reception — pick the word that fits the specific details in the sentence, not just the general meaning.</div>
+        <div class="warn-box">⚠️ <strong>Common trap:</strong> Choosing a word because it "sounds smart." Always verify it fits the exact context described.</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">🏗️ Text Structure and Purpose</div>
+      <div class="gsec-sub">Craft &amp; Structure · ~4 questions per module</div>
+      <div class="gsec-body">
+        Questions ask WHY an author wrote a passage, HOW a passage is structured, or what function a specific sentence serves.
+        <h4>Common Purposes</h4>
+        <table class="rule-table">
+          <tr><th>Purpose</th><th>Signal words</th></tr>
+          <tr><td>Inform/Describe</td><td>"explains," "describes," "outlines"</td></tr>
+          <tr><td>Persuade/Argue</td><td>"argues," "contends," "urges," "advocates"</td></tr>
+          <tr><td>Challenge/Contradict</td><td>"contrary to," "challenges," "disputes"</td></tr>
+          <tr><td>Analyze</td><td>"examines," "investigates," "explores"</td></tr>
+        </table>
+        <h4>Common Structures</h4>
+        <ul style="padding-left:18px;margin-top:6px">
+          <li style="margin-bottom:6px"><strong>Problem → Solution</strong></li>
+          <li style="margin-bottom:6px"><strong>Claim → Evidence → Conclusion</strong></li>
+          <li style="margin-bottom:6px"><strong>Old view → New evidence → Revised view</strong></li>
+          <li><strong>Two opposing perspectives compared</strong></li>
+        </ul>
+        <div class="tip-box">💡 <strong>Tip:</strong> For "function of this sentence" questions, ask what the sentence does relative to the sentences before and after it — does it introduce, support, contrast, or conclude?</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">🔀 Cross-Text Connections</div>
+      <div class="gsec-sub">Craft &amp; Structure · ~2 questions per module</div>
+      <div class="gsec-body">
+        Two short passages on the same topic from different perspectives. Questions ask how the authors would respond to each other, or what they agree/disagree on.
+        <h4>Strategy</h4>
+        <ul class="step-list">
+          <li>Read Text 1, identify its <strong>main claim</strong> in one sentence.</li>
+          <li>Read Text 2, identify its <strong>main claim</strong> in one sentence.</li>
+          <li>For "how would Author 2 respond to Author 1" questions: find where their claims intersect or conflict.</li>
+          <li>For "both agree" questions: find a point neither author disputes.</li>
+        </ul>
+        <div class="warn-box">⚠️ <strong>Common trap:</strong> Choosing an answer that's true according to one text but not mentioned or implied by the other.</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">💡 Command of Evidence</div>
+      <div class="gsec-sub">Information &amp; Ideas · ~5 questions per module</div>
+      <div class="gsec-body">
+        Two types: <strong>Textual</strong> (find a quote that supports/undermines a claim) and <strong>Quantitative</strong> (interpret data from a table or description to support/challenge a claim).
+        <h4>Textual Evidence Strategy</h4>
+        <ul class="step-list">
+          <li>Identify exactly what claim the question asks you to support or undermine.</li>
+          <li>The correct answer must <em>directly</em> address that claim — not just be related to the topic.</li>
+          <li>Eliminate answers that are accurate but tangential (true ≠ relevant).</li>
+        </ul>
+        <h4>Quantitative Evidence Strategy</h4>
+        <ul class="step-list">
+          <li>Only use the numbers given in the passage. Do not bring in outside knowledge.</li>
+          <li>Watch for answers that go beyond the data ("proves," "all," "always," "the only cause").</li>
+          <li>For "undermine" questions: find what would make the original claim false or weaker.</li>
+        </ul>
+        <div class="tip-box">💡 <strong>Key distinction:</strong> "Support" means the answer directly backs the claim. "Undermine" means it makes the claim less likely to be true. A piece of evidence that's simply unrelated does neither.</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">🔍 Central Ideas, Details, and Inferences</div>
+      <div class="gsec-sub">Information &amp; Ideas · ~5 questions per module</div>
+      <div class="gsec-body">
+        <h4>Central Ideas</h4>
+        The main idea is the overarching point the entire passage makes — not just one detail from it. Correct answers are comprehensive; wrong answers focus on a single supporting detail.
+        <h4>Inferences</h4>
+        The answer must be <em>supported by the passage</em> — not just possible or plausible. If the passage doesn't state or strongly imply it, it's wrong.
+        <div class="warn-box">⚠️ <strong>Most common inference mistake:</strong> Choosing an answer that sounds reasonable based on outside knowledge but isn't actually supported by the passage text.</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">✏️ Standard English Conventions — Boundaries</div>
+      <div class="gsec-sub">Std. English Conventions · ~3 questions per module</div>
+      <div class="gsec-body">
+        These questions test how to correctly join, separate, or end sentences.
+        <h4>The Core Rules</h4>
+        <table class="rule-table">
+          <tr><th>Punctuation</th><th>Use it to...</th><th>Example</th></tr>
+          <tr><td><strong>Period (.)</strong></td><td>End a complete sentence</td><td class="example">She studied. She passed.</td></tr>
+          <tr><td><strong>Semicolon (;)</strong></td><td>Join two independent clauses</td><td class="example">She studied; she passed.</td></tr>
+          <tr><td><strong>Colon (:)</strong></td><td>Introduce a list, explanation, or elaboration after a complete clause</td><td class="example">She had one goal: to pass.</td></tr>
+          <tr><td><strong>Comma + FANBOYS</strong></td><td>Join two independent clauses with a coordinating conjunction (for, and, nor, but, or, yet, so)</td><td class="example">She studied, and she passed.</td></tr>
+          <tr><td><strong>Comma alone</strong></td><td>Set off non-restrictive clauses, introductory phrases, or items in a list — NOT join two independent clauses</td><td class="example">Studying hard, she passed.</td></tr>
+        </table>
+        <div class="warn-box">⚠️ <strong>Comma splice = instant wrong answer.</strong> Two independent clauses joined by only a comma is always incorrect on the SAT.</div>
+        <h4>Relative Clauses</h4>
+        Non-restrictive relative clauses (extra info you could remove) are surrounded by commas: <em>"The treaty, <strong>which was signed in 1848</strong>, ended the war."</em>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">📐 Standard English Conventions — Form, Structure, Sense</div>
+      <div class="gsec-sub">Std. English Conventions · ~3 questions per module</div>
+      <div class="gsec-body">
+        <h4>Subject-Verb Agreement</h4>
+        <table class="rule-table">
+          <tr><th>Rule</th><th>Example</th></tr>
+          <tr><td>Cross out prepositional phrases between subject and verb to find true subject</td><td class="example">"The box of papers <strong>is</strong> missing." (not "are")</td></tr>
+          <tr><td>Neither...nor / either...or: verb agrees with closest subject</td><td class="example">"Neither the teachers nor the principal <strong>was</strong> notified."</td></tr>
+          <tr><td>Collective nouns (team, committee, jury) take singular verbs</td><td class="example">"The committee <strong>has</strong> decided."</td></tr>
+        </table>
+        <h4>Pronouns</h4>
+        <table class="rule-table">
+          <tr><th>Rule</th><th>Example</th></tr>
+          <tr><td>Pronoun must agree in number with its antecedent</td><td class="example">"Each student must bring <strong>their</strong> own materials." (singular "each" → formally "his or her," but the SAT accepts "their")</td></tr>
+          <tr><td>Collective noun antecedents take singular pronouns</td><td class="example">"The committee announced <strong>its</strong> decision."</td></tr>
+          <tr><td>It's = it is. Its = possessive. They're = they are. Their = possessive.</td><td class="example">"<strong>It's</strong> important to check <strong>its</strong> accuracy."</td></tr>
+        </table>
+        <h4>Dangling Modifiers</h4>
+        An introductory participial phrase must modify the <strong>subject</strong> of the main clause.
+        <div class="warn-box">⚠️ <strong>Wrong:</strong> "Having studied all night, the test was easy." (The test didn't study.)<br><strong>Correct:</strong> "Having studied all night, <strong>she</strong> found the test easy."</div>
+        <h4>Parallel Structure</h4>
+        Items in a list must use the same grammatical form.
+        <div class="tip-box">💡 <em>Wrong:</em> "She likes running, to swim, and cycling." <br><em>Correct:</em> "She likes <strong>running, swimming, and cycling</strong>."</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">🔗 Expression of Ideas — Transitions</div>
+      <div class="gsec-sub">Expression of Ideas · ~3 questions per module</div>
+      <div class="gsec-body">
+        Choose the transition word or phrase that shows the correct logical relationship between sentences.
+        <div class="trans-grid">
+          <div class="trans-card"><div class="tc-type">Contrast</div><div class="tc-words">however, nevertheless, by contrast, on the other hand, although, while, yet</div></div>
+          <div class="trans-card"><div class="tc-type">Addition</div><div class="tc-words">furthermore, moreover, in addition, also, additionally</div></div>
+          <div class="trans-card"><div class="tc-type">Cause / Effect</div><div class="tc-words">therefore, thus, consequently, as a result, hence</div></div>
+          <div class="trans-card"><div class="tc-type">Example</div><div class="tc-words">for example, for instance, specifically, namely</div></div>
+          <div class="trans-card"><div class="tc-type">Concession</div><div class="tc-words">admittedly, granted, to be sure, despite this</div></div>
+          <div class="trans-card"><div class="tc-type">Sequence</div><div class="tc-words">first, then, subsequently, finally, meanwhile</div></div>
+        </div>
+        <div class="tip-box">💡 <strong>Strategy:</strong> Cover the options. Summarize sentence 1 in one word (the idea), then summarize sentence 2. What's the relationship? THEN look at options.</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">📝 Rhetorical Synthesis (Notes)</div>
+      <div class="gsec-sub">Expression of Ideas · ~2 questions per module</div>
+      <div class="gsec-body">
+        You're given bullet-point research notes and asked to write a sentence that accomplishes a specific goal.
+        <h4>Strategy</h4>
+        <ul class="step-list">
+          <li>Read the student's stated goal carefully — it tells you exactly what the answer must do.</li>
+          <li>Find the answer that uses relevant notes AND accomplishes the goal — nothing more, nothing less.</li>
+          <li>Eliminate answers that only cover part of the notes, go beyond the notes, or accomplish a different goal.</li>
+          <li>Watch for answers that are factually accurate but don't serve the stated purpose.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- end R&W panel -->
+
+  <!-- MATH PANEL -->
+  <div id="guide-math" class="guide-panel">
+
+    <div class="gsec">
+      <div class="gsec-title">🔢 Math — Overview</div>
+      <div class="gsec-sub">44 questions across 2 modules · 35 minutes each</div>
+      <div class="gsec-body">
+        Module 1 has no calculator. Module 2 allows a calculator (built into the digital test). The four content areas:
+        <div class="formula-grid" style="margin-top:12px">
+          <div class="formula-card"><div class="fc-name">Algebra</div><div class="fc-val">~35% of questions</div></div>
+          <div class="formula-card"><div class="fc-name">Advanced Math</div><div class="fc-val">~35% of questions</div></div>
+          <div class="formula-card"><div class="fc-name">Problem Solving &amp; Data</div><div class="fc-val">~15% of questions</div></div>
+          <div class="formula-card"><div class="fc-name">Geometry &amp; Trig</div><div class="fc-val">~15% of questions</div></div>
+        </div>
+        <div class="tip-box">💡 The SAT provides a reference sheet with geometry formulas during the test. You should still memorize them — looking them up costs time.</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">📊 Algebra</div>
+      <div class="gsec-sub">Linear equations, systems, inequalities, functions</div>
+      <div class="gsec-body">
+        <h4>Linear Equations</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">Slope-Intercept</div><div class="fc-val">y = mx + b</div></div>
+          <div class="formula-card"><div class="fc-name">Point-Slope</div><div class="fc-val">y − y₁ = m(x − x₁)</div></div>
+          <div class="formula-card"><div class="fc-name">Slope Formula</div><div class="fc-val">m = (y₂−y₁)/(x₂−x₁)</div></div>
+          <div class="formula-card"><div class="fc-name">Standard Form</div><div class="fc-val">ax + by = c</div></div>
+        </div>
+        <h4>Systems of Equations — Two Methods</h4>
+        <table class="rule-table">
+          <tr><th>Method</th><th>Best when...</th><th>How</th></tr>
+          <tr><td><strong>Substitution</strong></td><td>One equation already solved for a variable</td><td>Plug one equation into the other</td></tr>
+          <tr><td><strong>Elimination</strong></td><td>Coefficients are easy to match</td><td>Add or subtract equations to cancel a variable</td></tr>
+        </table>
+        <h4>Inequalities — Critical Rule</h4>
+        <div class="warn-box">⚠️ When you multiply or divide both sides of an inequality by a <strong>negative number</strong>, you MUST flip the inequality sign.<br>Example: −2x &gt; 6 → x &lt; −3 (flipped!)</div>
+        <h4>Absolute Value Equations</h4>
+        |ax + b| = c creates <strong>two equations</strong>: ax + b = c AND ax + b = −c. Always solve both.
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">🧮 Advanced Math</div>
+      <div class="gsec-sub">Quadratics, functions, exponents, polynomials</div>
+      <div class="gsec-body">
+        <h4>Quadratic Equations</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">Standard Form</div><div class="fc-val">ax² + bx + c = 0</div></div>
+          <div class="formula-card"><div class="fc-name">Quadratic Formula</div><div class="fc-val">x = [−b ± √(b²−4ac)] / 2a</div></div>
+          <div class="formula-card"><div class="fc-name">Vertex Form</div><div class="fc-val">y = a(x−h)² + k<br>Vertex = (h, k)</div></div>
+          <div class="formula-card"><div class="fc-name">Factored Form</div><div class="fc-val">y = a(x−r₁)(x−r₂)<br>Roots = r₁, r₂</div></div>
+        </div>
+        <h4>Discriminant (b² − 4ac)</h4>
+        <table class="rule-table">
+          <tr><th>Value</th><th>Meaning</th></tr>
+          <tr><td>&gt; 0</td><td>Two distinct real solutions</td></tr>
+          <tr><td>= 0</td><td>Exactly one real solution (touches x-axis)</td></tr>
+          <tr><td>&lt; 0</td><td>No real solutions (parabola doesn't cross x-axis)</td></tr>
+        </table>
+        <h4>Exponent Rules</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">Multiply same base</div><div class="fc-val">aᵐ · aⁿ = aᵐ⁺ⁿ</div></div>
+          <div class="formula-card"><div class="fc-name">Divide same base</div><div class="fc-val">aᵐ ÷ aⁿ = aᵐ⁻ⁿ</div></div>
+          <div class="formula-card"><div class="fc-name">Power to a power</div><div class="fc-val">(aᵐ)ⁿ = aᵐⁿ</div></div>
+          <div class="formula-card"><div class="fc-name">Negative exponent</div><div class="fc-val">a⁻ⁿ = 1/aⁿ</div></div>
+          <div class="formula-card"><div class="fc-name">Zero exponent</div><div class="fc-val">a⁰ = 1 (a ≠ 0)</div></div>
+          <div class="formula-card"><div class="fc-name">Fractional exponent</div><div class="fc-val">a^(m/n) = ⁿ√(aᵐ)</div></div>
+        </div>
+        <h4>Functions</h4>
+        <ul style="padding-left:18px;margin-top:6px;font-size:.88rem;line-height:1.8">
+          <li>f(x) notation: replace x with the given value</li>
+          <li>Composite f(g(x)): evaluate inner function first, then outer</li>
+          <li>Vertical shift: y = f(x) + k moves graph up k units</li>
+          <li>Horizontal shift: y = f(x − h) moves graph right h units</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">📈 Problem Solving &amp; Data Analysis</div>
+      <div class="gsec-sub">Ratios, percentages, statistics, probability</div>
+      <div class="gsec-body">
+        <h4>Percentages</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">Percent of a number</div><div class="fc-val">(p/100) × whole</div></div>
+          <div class="formula-card"><div class="fc-name">Percent change</div><div class="fc-val">(new−old)/old × 100</div></div>
+          <div class="formula-card"><div class="fc-name">After increase of p%</div><div class="fc-val">original × (1 + p/100)</div></div>
+          <div class="formula-card"><div class="fc-name">After decrease of p%</div><div class="fc-val">original × (1 − p/100)</div></div>
+        </div>
+        <h4>Statistics</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">Mean (average)</div><div class="fc-val">Sum ÷ count</div></div>
+          <div class="formula-card"><div class="fc-name">Median</div><div class="fc-val">Middle value when sorted. Even count: average the two middle values.</div></div>
+          <div class="formula-card"><div class="fc-name">Mode</div><div class="fc-val">Most frequently occurring value</div></div>
+          <div class="formula-card"><div class="fc-name">Range</div><div class="fc-val">Max − Min</div></div>
+          <div class="formula-card"><div class="fc-name">Standard Deviation</div><div class="fc-val">Measures spread. High SD = data is spread out. Low SD = data is clustered.</div></div>
+        </div>
+        <h4>Probability</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">Basic probability</div><div class="fc-val">P(event) = favorable / total outcomes</div></div>
+          <div class="formula-card"><div class="fc-name">Independent events (AND)</div><div class="fc-val">P(A and B) = P(A) × P(B)</div></div>
+          <div class="formula-card"><div class="fc-name">Mutually exclusive (OR)</div><div class="fc-val">P(A or B) = P(A) + P(B)</div></div>
+          <div class="formula-card"><div class="fc-name">Conditional probability</div><div class="fc-val">P(A|B) = P(A and B) / P(B)</div></div>
+        </div>
+        <h4>Ratios &amp; Proportions</h4>
+        Cross-multiply to solve: a/b = c/d → ad = bc
+        <div class="tip-box">💡 <strong>Unit rate trick:</strong> To find a rate (miles per hour, cost per item), divide the total by the quantity.</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">📐 Geometry &amp; Trigonometry</div>
+      <div class="gsec-sub">Area, volume, angles, triangles, circles, trig</div>
+      <div class="gsec-body">
+        <h4>Area Formulas</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">Rectangle</div><div class="fc-val">A = l × w</div></div>
+          <div class="formula-card"><div class="fc-name">Triangle</div><div class="fc-val">A = ½ × b × h</div></div>
+          <div class="formula-card"><div class="fc-name">Circle</div><div class="fc-val">A = πr²</div></div>
+          <div class="formula-card"><div class="fc-name">Trapezoid</div><div class="fc-val">A = ½(b₁+b₂) × h</div></div>
+        </div>
+        <h4>Volume Formulas</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">Rectangular Prism</div><div class="fc-val">V = l × w × h</div></div>
+          <div class="formula-card"><div class="fc-name">Cylinder</div><div class="fc-val">V = πr²h</div></div>
+          <div class="formula-card"><div class="fc-name">Cone</div><div class="fc-val">V = ⅓πr²h</div></div>
+          <div class="formula-card"><div class="fc-name">Sphere</div><div class="fc-val">V = ⁴⁄₃πr³</div></div>
+        </div>
+        <h4>Right Triangles</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">Pythagorean Theorem</div><div class="fc-val">a² + b² = c²<br>(c = hypotenuse)</div></div>
+          <div class="formula-card"><div class="fc-name">Common Triples</div><div class="fc-val">3-4-5 · 5-12-13<br>8-15-17 · 7-24-25</div></div>
+          <div class="formula-card"><div class="fc-name">45-45-90 Triangle</div><div class="fc-val">Sides: x, x, x√2</div></div>
+          <div class="formula-card"><div class="fc-name">30-60-90 Triangle</div><div class="fc-val">Sides: x, x√3, 2x</div></div>
+        </div>
+        <h4>Trigonometry — SOH CAH TOA</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">sin θ</div><div class="fc-val">Opposite / Hypotenuse</div></div>
+          <div class="formula-card"><div class="fc-name">cos θ</div><div class="fc-val">Adjacent / Hypotenuse</div></div>
+          <div class="formula-card"><div class="fc-name">tan θ</div><div class="fc-val">Opposite / Adjacent</div></div>
+        </div>
+        <table class="trig-table" style="margin-top:12px">
+          <tr><th>Angle</th><th>sin</th><th>cos</th><th>tan</th></tr>
+          <tr><td>30°</td><td>1/2</td><td>√3/2</td><td>1/√3</td></tr>
+          <tr><td>45°</td><td>√2/2</td><td>√2/2</td><td>1</td></tr>
+          <tr><td>60°</td><td>√3/2</td><td>1/2</td><td>√3</td></tr>
+        </table>
+        <h4>Circles</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">Circumference</div><div class="fc-val">C = 2πr = πd</div></div>
+          <div class="formula-card"><div class="fc-name">Circle Equation</div><div class="fc-val">(x−h)²+(y−k)²=r²<br>Center (h,k), radius r</div></div>
+        </div>
+        <h4>Angle Rules</h4>
+        <table class="rule-table">
+          <tr><th>Type</th><th>Rule</th></tr>
+          <tr><td>Supplementary angles</td><td>Add to 180°</td></tr>
+          <tr><td>Complementary angles</td><td>Add to 90°</td></tr>
+          <tr><td>Vertical angles</td><td>Equal</td></tr>
+          <tr><td>Alternate interior angles (parallel lines)</td><td>Equal</td></tr>
+          <tr><td>Co-interior / same-side interior angles</td><td>Supplementary (add to 180°)</td></tr>
+          <tr><td>Corresponding angles (parallel lines)</td><td>Equal</td></tr>
+          <tr><td>Triangle angle sum</td><td>Always 180°</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- end Math panel -->
+
+  <!-- STRATEGY PANEL -->
+  <div id="guide-strategy" class="guide-panel">
+
+    <div class="gsec">
+      <div class="gsec-title">🎯 General Test Strategy</div>
+      <div class="gsec-sub">Approach, timing, and mindset</div>
+      <div class="gsec-body">
+        <h4>Time Management</h4>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="fc-name">R&amp;W per question</div><div class="fc-val">~71 seconds each</div></div>
+          <div class="formula-card"><div class="fc-name">Math per question</div><div class="fc-val">~95 seconds each</div></div>
+          <div class="formula-card"><div class="fc-name">Recommended</div><div class="fc-val">First pass: 45–60s per question. Flag hard ones, return at end.</div></div>
+        </div>
+        <ul class="step-list" style="margin-top:14px">
+          <li>Answer every question — there is <strong>no penalty for guessing</strong> on the SAT. A blank is always wrong.</li>
+          <li>Use the question navigator (dots at bottom) to skip and return to hard questions.</li>
+          <li>If you have no idea, eliminate as many choices as possible, then guess from what remains.</li>
+          <li>Review flagged questions in the last 5 minutes of each module.</li>
+        </ul>
+        <div class="tip-box">💡 <strong>No penalty for wrong answers.</strong> Always guess if you're running out of time — pick one letter and use it for all blanks.</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">📖 Reading &amp; Writing Strategy</div>
+      <div class="gsec-sub">Section-specific tips</div>
+      <div class="gsec-body">
+        <ul class="step-list">
+          <li>Read the question FIRST, then read the passage with the question in mind.</li>
+          <li>For vocabulary questions: predict your own word before looking at the options.</li>
+          <li>Eliminate at least one answer that is clearly off-topic or contradicts the passage before choosing.</li>
+          <li>For grammar questions: read the sentence aloud in your head — your ear catches many errors.</li>
+          <li>Trust the passage: the correct answer will always be directly stated or strongly implied in the text — never your outside opinion.</li>
+        </ul>
+        <div class="warn-box">⚠️ <strong>Most common R&amp;W mistake:</strong> Choosing an answer that sounds smart or is generally true — but isn't supported by THIS specific passage.</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">🔢 Math Strategy</div>
+      <div class="gsec-sub">Section-specific tips</div>
+      <div class="gsec-body">
+        <ul class="step-list">
+          <li>Write out every step on scratch paper (or the built-in notepad) — mental math causes errors.</li>
+          <li>For word problems: underline what the question is actually asking for. Students often solve for x when the answer wants y.</li>
+          <li>If algebra gets messy, try plugging in the answer choices — start with B or C.</li>
+          <li>Draw diagrams for geometry questions even if one isn't provided.</li>
+          <li>For Module 1 (no calculator): use mental math tricks — simplify fractions early, factor before multiplying.</li>
+          <li>Check your answer by plugging it back into the original equation.</li>
+        </ul>
+        <div class="tip-box">💡 <strong>Plug-in strategy:</strong> If an equation has a variable and all four answer choices are numbers, plug each choice in and see which one makes the equation true. Fastest path to the answer.</div>
+        <div class="warn-box">⚠️ For percent problems: "percent OF" means multiply. "percent MORE THAN" means add the percent. "percent LESS THAN" means subtract the percent.</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">🏆 Score Goals by Performance Level</div>
+      <div class="gsec-sub">Approximate benchmarks for 11th grade</div>
+      <div class="gsec-body">
+        <table class="rule-table">
+          <tr><th>Total Score</th><th>Percentile (approx)</th><th>College Fit</th></tr>
+          <tr><td><strong>1500–1600</strong></td><td>Top 5–8%</td><td>Highly selective (MIT, Ivy League)</td></tr>
+          <tr><td><strong>1350–1490</strong></td><td>Top 10–20%</td><td>Selective colleges</td></tr>
+          <tr><td><strong>1200–1340</strong></td><td>Top 25–40%</td><td>Most 4-year universities</td></tr>
+          <tr><td><strong>1050–1190</strong></td><td>Top 40–60%</td><td>Many state universities</td></tr>
+          <tr><td><strong>900–1040</strong></td><td>Average range</td><td>Community college, open admission</td></tr>
+        </table>
+        <div class="tip-box">💡 <strong>For 11th graders:</strong> Your first practice test score is a baseline, not a ceiling. Most students improve 100–200+ points with focused practice. Identify your weakest categories in the review section and target those first.</div>
+      </div>
+    </div>
+
+    <div class="gsec">
+      <div class="gsec-title">📅 Study Plan — 8 Weeks to Test Day</div>
+      <div class="gsec-sub">Suggested weekly focus areas</div>
+      <div class="gsec-body">
+        <table class="rule-table">
+          <tr><th>Week</th><th>Focus</th></tr>
+          <tr><td>Week 1</td><td>Take a full practice test. Review every wrong answer. Identify your 3 weakest categories.</td></tr>
+          <tr><td>Week 2</td><td>Deep-dive: Algebra (linear equations, systems, inequalities). Practice 20 problems per day.</td></tr>
+          <tr><td>Week 3</td><td>Deep-dive: R&amp;W grammar (comma splices, subject-verb, modifiers). Do 10 SEC questions daily.</td></tr>
+          <tr><td>Week 4</td><td>Advanced Math (quadratics, functions, exponents). Practice factoring until it's automatic.</td></tr>
+          <tr><td>Week 5</td><td>R&amp;W reading skills (evidence, inference, cross-text). Practice active reading strategies.</td></tr>
+          <tr><td>Week 6</td><td>Geometry &amp; Trig. Memorize all formulas. Practice drawing diagrams.</td></tr>
+          <tr><td>Week 7</td><td>Data Analysis &amp; Statistics. Timed practice sets. Work on speed.</td></tr>
+          <tr><td>Week 8</td><td>Full practice test under real conditions. Light review only. Rest before test day.</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- end Strategy panel -->
+</div>
+</div><!-- end screen-guide -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  QUESTION DATA
+// ═══════════════════════════════════════════════════════════════
+
+const RW1 = [
+{cat:"Words in Context",p:"Marine biologist Dr. Priya Nair has spent two decades documenting coral bleaching events across the Indo-Pacific. Her most recent paper _______ the complex relationship between rising sea temperatures and the symbiotic algae that give corals their color, arguing that even brief thermal stress can trigger permanent physiological changes.",q:"Which choice completes the text with the most logical and precise word?",o:["obscures","elucidates","contradicts","dismisses"],a:1,e:"'Elucidates' means to explain or make clear — the paper documents and argues about a relationship, so it is clarifying it. 'Obscures' means to make unclear (the opposite), and 'contradicts' and 'dismisses' both imply the paper opposes prior work, which is not stated."},
+{cat:"Words in Context",p:"The architectural firm's proposal for the new civic center was met with _______ reception: community members praised its bold aesthetic vision, while city planners raised serious concerns about structural feasibility and cost overruns.",q:"Which choice completes the text with the most logical and precise word?",o:["a unanimous","an enthusiastic","a mixed","a hostile"],a:2,e:"The passage describes two contrasting responses — praise from community members and concerns from city planners. 'Mixed' precisely captures this divided reaction. 'Unanimous' (everyone agreed) and 'hostile' (entirely negative) are both directly contradicted by the praise mentioned."},
+{cat:"Words in Context",p:"Unlike previous Civil War histories focused exclusively on military campaigns, historian Thavolia Glymph's work is _______, examining the experiences of enslaved people, refugee women, and civilians whose stories had long been marginalized in traditional historiography.",q:"Which choice completes the text with the most logical and precise word?",o:["conventional","comprehensive","belligerent","redundant"],a:1,e:"'Comprehensive' means wide-ranging and thorough — fitting for work that covers multiple perspectives beyond the narrow military focus of prior accounts. 'Conventional' (traditional) is the opposite of what's being described."},
+{cat:"Words in Context",p:"The CEO's public remarks were deliberately _______ — she avoided committing to specific earnings targets or timelines, offering instead a series of carefully hedged assurances about the company's long-term direction.",q:"Which choice completes the text with the most logical and precise word?",o:["forthright","incendiary","noncommittal","prescient"],a:2,e:"'Noncommittal' means avoiding definite commitments or positions, which directly matches the described behavior of hedging and avoiding specifics. 'Forthright' means openly direct — the opposite of what the CEO is doing."},
+{cat:"Text Structure and Purpose",p:"The discovery of the Rosetta Stone in 1799 transformed Egyptology. Before it, hieroglyphics had been undeciphered for over a millennium. The stone, inscribed with the same decree in three scripts — hieroglyphics, Demotic, and Greek — gave scholars the key they needed. By comparing the known Greek text with the unknown scripts, Jean-François Champollion finally decoded hieroglyphics in 1822.",q:"The main purpose of this passage is to:",o:["Argue Champollion was the greatest linguist of the 19th century","Describe how a single discovery enabled the decipherment of an ancient writing system","Compare the three writing systems inscribed on the Rosetta Stone","Explain why hieroglyphics were uniquely difficult to decipher"],a:1,e:"The passage traces a cause-and-effect narrative: hieroglyphics undeciphered → Rosetta Stone found → Champollion uses it to decode hieroglyphics. The purpose is to show how one discovery enabled decipherment. Champollion is mentioned but is not the central focus (A)."},
+{cat:"Text Structure and Purpose",p:"Recent studies on ocean microplastics have reached contradictory conclusions. Some research suggests microplastics disrupt marine food chains by accumulating in filter feeders. Other studies find no statistically significant harm at current concentrations. This disagreement may stem from differences in how researchers define 'harmful' concentrations.",q:"Which choice best describes the overall structure of the text?",o:["A hypothesis is proposed, tested, and confirmed","A definitive solution to a scientific problem is presented","Conflicting research findings are presented, then a possible explanation is offered","A scientific consensus is described, then challenged by new evidence"],a:2,e:"The passage presents two opposing studies, then suggests a possible reason for the conflict (methodology differences). There is no consensus being challenged (D), and no solution is offered — the conflict remains unresolved (B)."},
+{cat:"Text Structure and Purpose",p:"Contrary to popular belief, goldfish do not have a three-second memory. This myth likely originated from misinterpretations of early behavioral research. In fact, goldfish can remember feeding locations for up to three months and can be trained to press levers for food — behaviors requiring sustained memory formation.",q:"The function of the opening sentence is to:",o:["Provide background context for a scientific study","State a claim the rest of the passage will support with evidence","Challenge a widely held misconception","Introduce a comparison between goldfish and other fish species"],a:2,e:"The opening sentence directly contradicts a 'popular belief' — the definition of challenging a misconception. The rest of the passage provides evidence supporting this challenge, not the myth itself. No study is introduced (A) and no species comparison is made (D)."},
+{cat:"Text Structure and Purpose",p:"To the Editor: The proposed downtown bike lane expansion deserves strong community support. Studies show protected bike lanes reduce traffic injuries for all road users. Cities with similar projects have seen business revenues along affected corridors increase 49% as foot traffic rises. The environmental and public health benefits make this an investment the city cannot afford to ignore.",q:"The primary purpose of this passage is to:",o:["Inform readers about the history of urban cycling infrastructure","Persuade readers to support a specific local policy proposal","Explain the environmental science behind carbon reduction","Objectively analyze the economic impact of transportation changes"],a:1,e:"The passage is a letter to the editor arguing FOR a policy (bike lane expansion), using evidence to make its case. Persuasive intent is clear from 'deserves strong community support' and 'cannot afford to ignore.' The economic data serves as supporting evidence for persuasion, not the primary purpose."},
+{cat:"Cross-Text Connections",p:"Text 1: Social insects like honeybees demonstrate sophisticated collective decision-making. Scout bees evaluate potential nest sites and communicate through 'waggle dances.' The most enthusiastically supported site — often the objectively best option — wins, a process that rivals the decision quality of individual vertebrates.\n\nText 2: Comparing honeybee collective behavior to vertebrate intelligence is misleading. Individual bees follow rigid, genetically programmed responses; they do not deliberate consciously. What appears to be 'collective intelligence' is simply the emergent result of many simple rules — impressive, but categorically different from genuine cognition.",q:"How would the author of Text 2 most likely respond to the claim in Text 1 that honeybee consensus-building 'rivals' vertebrate intelligence?",o:["By agreeing the functional outcome may look similar but arguing the underlying process is fundamentally different","By suggesting vertebrate intelligence has been underestimated in prior studies","By arguing emergent behavior is actually superior to individual cognition","By questioning whether bees actually select the optimal nest site"],a:0,e:"Text 2 calls bee behavior 'impressive' but 'categorically different from genuine cognition,' accepting a functional appearance of intelligence while rejecting the equivalence claim. This matches option A. Text 2 never discusses vertebrate intelligence being underestimated (B) or emergent behavior being superior (C)."},
+{cat:"Cross-Text Connections",p:"Text 1: Evidence suggests the woolly mammoth could be de-extincted using CRISPR gene editing. Scientists have sequenced the full mammoth genome and identified key genetic differences from the Asian elephant. A mammoth-elephant hybrid reintroduced to Siberia could restore Pleistocene grassland ecosystems.\n\nText 2: De-extincting the woolly mammoth would be an ethical mistake. Resources would be better spent protecting currently living species facing extinction. Furthermore, the Pleistocene ecosystem the mammoth inhabited no longer exists — climate, vegetation, and predator communities have all changed dramatically.",q:"Both texts agree that:",o:["De-extinction technology is not yet sufficiently advanced","The mammoth and Asian elephant share significant genetic similarities","Reintroducing mammoths to Siberia would be ecologically beneficial","The woolly mammoth's genome has been scientifically sequenced"],a:3,e:"Text 1 explicitly states scientists 'have sequenced the full mammoth genome.' Text 2 doesn't contradict this fact — it accepts the science while arguing against using it. Only Text 1 discusses genetic similarity to elephants (B). Text 2 explicitly argues against ecological benefit (C)."},
+{cat:"Central Ideas and Details",p:"The term 'placebo effect' is often used dismissively, as if it describes mere imagination. But the biological reality is more interesting. When a patient takes a placebo and experiences genuine pain relief, the brain releases endogenous opioids — the same neurochemicals triggered by actual pain medication. The relief is real, measurable, and physiological.",q:"Based on the passage, which statement is most accurate?",o:["Placebo effects are caused by patients deceiving themselves","Placebos are more effective than conventional pain medications in most cases","The placebo effect involves genuine physiological processes, not merely psychological illusion","All forms of pain relief depend on endogenous opioids"],a:2,e:"The passage explicitly states placebo relief is 'real, measurable, and physiological' and involves actual neurochemical release — supporting option C. Option A contradicts the passage. Option B makes a comparative claim the passage never states. Option D overgeneralizes."},
+{cat:"Central Ideas and Details",p:"The American chestnut once comprised 25% of the eastern North American forest canopy. A fungal blight introduced on imported Japanese chestnut trees in the early 1900s wiped out an estimated 3–4 billion trees within 50 years — one of the most dramatic ecological collapses in recorded history. Today, scientists are attempting to restore the species using backcross breeding, combining disease-resistance genes from Chinese chestnuts with original American chestnut genetics.",q:"Which statement best captures the main idea of the passage?",o:["The American chestnut was the most economically important tree in North American history","A foreign pathogen caused a catastrophic ecological collapse that scientists are now working to reverse","Backcross breeding is the most effective modern conservation tool","Overlogging by the timber industry led to the American chestnut's near-extinction"],a:1,e:"The passage covers both the blight-caused collapse (3–4 billion trees lost) and current restoration efforts — option B captures both. Option D directly contradicts the passage: the blight, not the timber industry, caused the collapse."},
+{cat:"Central Ideas and Details",p:"A 2024 study tracked sleep patterns of 1,200 college students over two semesters. Students with consistent sleep schedules had GPAs averaging 0.4 points higher than those with irregular patterns, even when total sleep hours were equivalent. Benefits were most pronounced among students in morning classes.",q:"Which statement is best supported by the data?",o:["Students who sleep more hours always perform better academically","The timing and regularity of sleep may matter as much as total sleep duration for academic performance","Morning classes should be eliminated to improve student outcomes","Sleep consistency is the primary cause of all academic achievement differences"],a:1,e:"The key finding isolates regularity from quantity: even with equivalent total sleep hours, consistent schedules produced better GPAs. This directly supports option B. Option A tests quantity, which wasn't isolated. Options C and D both go far beyond what the data actually shows."},
+{cat:"Command of Evidence — Textual",p:"Art historian Lisa Jardine argues that Renaissance commissioned portraits were not simply records of appearance but carefully constructed social statements. Sitters collaborated with artists to project specific virtues — wealth, piety, learning — to targeted audiences. The portrait, Jardine contends, was less a mirror than a manifesto.",q:"Which quotation from a separate essay would most directly support Jardine's argument?",o:["'Renaissance artists developed sophisticated techniques for rendering fabric texture and light.'","'Many portraits of this period were sent as diplomatic gifts or marriage proposals, serving explicit political functions.'","'The popularity of portraiture reflected growing interest in individual identity and self-expression.'","'Patrons frequently changed their minds about compositions midway through commissions, frustrating artists.'"],a:1,e:"Jardine argues portraits were 'manifestos' — tools for social and political communication. Option B directly supports this by showing portraits served explicit political functions beyond mere representation. Option A is about technique, not purpose. Option C is about personal self-expression rather than strategic social messaging to audiences."},
+{cat:"Command of Evidence — Textual",p:"Psychologist Carol Dweck distinguishes between a 'fixed mindset' (believing abilities are innate) and a 'growth mindset' (believing abilities develop through effort). Her studies suggest students with growth mindsets achieve better academic outcomes — not because they are smarter, but because they persist longer when facing challenges.",q:"Which finding, if accurate, would most directly undermine Dweck's central claim?",o:["Students praised for effort show greater persistence on difficult tasks","A large-scale study found no significant correlation between measured mindset and academic achievement when controlling for socioeconomic factors","Teachers trained in growth mindset theory report greater confidence","Students with fixed mindsets report higher test anxiety"],a:1,e:"Dweck's central claim is that growth mindset leads to better academic outcomes. A study finding 'no significant correlation between mindset and achievement' when properly controlled directly contradicts this. Option A actually supports Dweck's theory. Options C and D don't address academic achievement outcomes."},
+{cat:"Command of Evidence — Textual",p:"When the first European explorers arrived in the Amazon basin in the 16th century, they reported dense populations and elaborate riverside settlements. Later accounts described only scattered groups in largely uninhabited forest. Historians assumed the first reports were exaggerated. Recent discoveries of vast earthworks, managed forests, and terra preta — dark soil created by human activity — have forced a reassessment of this assumption.",q:"The recent archaeological discoveries primarily serve to:",o:["Confirm that early explorers exaggerated their reports","Demonstrate that terra preta is a naturally occurring soil type","Provide evidence that the Amazon was once densely populated and actively managed","Explain how European diseases spread through indigenous communities"],a:2,e:"The discoveries 'forced a reassessment' of the assumption that early reports were exaggerated — meaning they support the idea of prior dense populations. Option A states the opposite. Option B contradicts the passage (terra preta is explicitly human-created). Option D is not discussed."},
+{cat:"Command of Evidence — Quantitative",p:"A linguist studied parent-child interactions and found that parents who primarily used open-ended questions ('What do you think...?', 'Why did that happen?') had children with 40% larger vocabularies at age 3 than parents who primarily used yes/no questions. By age 5, the gap had narrowed to 22%.",q:"Which statement is best supported by the data?",o:["Open-ended questions are more effective than yes/no questions in all educational contexts","The vocabulary advantage associated with open-ended questioning decreases as children age","Children of parents using open-ended questions will always have larger vocabularies","Yes/no questions have no educational value for language development"],a:1,e:"The data shows a 40% gap at age 3 narrowing to 22% at age 5, directly supporting option B. Option A overgeneralizes to 'all educational contexts.' Option C uses 'always,' which is too absolute. Option D is too extreme — the study shows one approach is more effective, not that the other has zero value."},
+{cat:"Command of Evidence — Quantitative",p:"A food scientist analyzed 200 children's snack products. Products featuring cartoon characters had, on average, 35% more sugar, 28% more sodium, and 22% fewer grams of protein per serving than products without such marketing. Character-branded products were also priced 18% higher per ounce.",q:"Which conclusion is most justified by the data?",o:["All children's snack products are nutritionally inferior to adult products","Parents who purchase character-branded snacks are making irresponsible choices","Character-branded children's snacks tend to be both nutritionally inferior and more expensive","The data proves cartoon marketing should be legally banned"],a:2,e:"The data shows worse nutritional profiles AND higher cost for character-branded products — option C accurately captures both findings. Options A, B, and D each make claims that go far beyond the data: comparing to adult products, judging parents, or calling for legislation."},
+{cat:"Inferences",p:"In 1869, the Suez Canal opened, cutting the shipping route from London to Mumbai from approximately 11,000 miles (sailing around Africa) to roughly 7,000 miles. Shipping companies quickly adapted their routes.",q:"Which inference is best supported by the passage?",o:["The Suez Canal was primarily built to benefit British shipping interests","Before the canal, trade between Europe and Asia was minimal","The canal made maritime shipping between Europe and Asia significantly more efficient","Sailing around Africa was considered more dangerous than the canal route"],a:2,e:"The route shrank from 11,000 to 7,000 miles and shipping companies 'quickly adapted' — both point to increased efficiency. Option A introduces a motive not stated in the passage. Option B is not supported. Option D introduces a safety comparison not mentioned."},
+{cat:"Inferences",p:"A 2023 study gave participants either a $5 bill or five $1 bills and tracked their spending over one week. Participants who received the $5 bill spent significantly less money than those who received five $1 bills, despite the amounts being identical. The researchers called this the 'denomination effect.'",q:"Which inference is most reasonable based on the passage?",o:["People who receive $1 bills are generally less financially responsible","The physical denomination of currency can influence how readily people spend money","The denomination effect proves people cannot make rational financial decisions","Participants who received $5 bills were wealthier than the other group"],a:1,e:"The study shows identical amounts spent differently based solely on denomination, directly supporting that format influences spending behavior (B). Option A makes a broad character judgment from a single spending study. Option C overgeneralizes to 'all financial decisions.' Option D is not supported — the study controlled for amount, not wealth."},
+{cat:"Standard English Conventions — Boundaries",p:"The storm knocked out power to three neighborhoods _______ emergency crews worked through the night to restore service to residents.",q:"Which choice completes the text so that it conforms to Standard Written English?",o:["however,",";",",","although"],a:1,e:"Two independent clauses ('The storm knocked out power' and 'emergency crews worked') must be properly joined. A semicolon correctly joins two closely related independent clauses. Option C (comma alone) creates a comma splice — a major grammatical error. Option A creates two comma splices. Option D ('although') makes the second clause dependent and changes the meaning."},
+{cat:"Standard English Conventions — Boundaries",p:"Dr. Elena Vasquez has published groundbreaking research on antibiotic resistance _______ her 2024 paper identified three previously unknown resistance mechanisms in hospital-acquired infections.",q:"Which choice completes the text so that it conforms to Standard Written English?",o:[","," and ","; her",", but"],a:2,e:"'Her 2024 paper identified...' is an independent clause. A semicolon followed by the pronoun 'her' correctly joins two related independent clauses. Option A (comma alone) creates a comma splice. Option B (' and ') without a comma before the conjunction is not standard for joining two independent clauses. Option D changes the meaning with 'but,' implying contrast."},
+{cat:"Standard English Conventions — Boundaries",p:"The director's latest film, which explores themes of identity and belonging in contemporary immigrant communities _______ received widespread critical acclaim and was shortlisted for the Palme d'Or.",q:"Which choice completes the text so that it conforms to Standard Written English?",o:[",",".",";",":"],a:0,e:"The phrase 'which explores themes of identity and belonging in contemporary immigrant communities' is a non-restrictive relative clause inserted between the subject ('film') and verb ('received'). It must be closed with a comma to properly resume the main clause. The other options would create grammatical errors by incorrectly ending a dependent clause."},
+{cat:"Standard English Conventions — Form, Structure, and Sense",p:"Neither the lead researcher nor her graduate students _______ able to replicate the controversial findings from the 2022 study, raising doubts about the original methodology.",q:"Which choice completes the text so that it conforms to Standard Written English?",o:["was","were","are being","have been"],a:1,e:"With 'neither...nor' constructions, the verb agrees with the subject closest to it — 'graduate students' (plural). Therefore 'were' is correct. If the order were reversed ('neither the students nor the researcher'), the answer would be 'was.'"},
+{cat:"Standard English Conventions — Form, Structure, and Sense",p:"Each of the participating universities submitted _______ own proposal for the joint research initiative, resulting in five distinct approaches to the same underlying problem.",q:"Which choice completes the text so that it conforms to Standard Written English?",o:["their","its","they're","it's"],a:1,e:"'Each' is a singular indefinite pronoun, so the possessive pronoun must also be singular: 'its.' 'Their' would be used for a plural antecedent. 'They're' and 'it's' are contractions ('they are' / 'it is'), not possessive pronouns."},
+{cat:"Standard English Conventions — Form, Structure, and Sense",p:"Having trained for three years under Olympic coaches, _______ was widely expected to qualify for the national team.",q:"Which choice completes the text so that it conforms to Standard Written English?",o:["the gold medal was won by Maya Chen","Maya Chen","it was Maya Chen who","a gold medal was Maya Chen's goal"],a:1,e:"'Having trained for three years' is a participial phrase that must modify the subject of the main clause. Only option B ('Maya Chen') makes Chen the subject, so the phrase correctly modifies her. Options A, C, and D all create dangling modifiers — the phrase would incorrectly modify 'medal,' 'it,' or 'goal.'"},
+{cat:"Expression of Ideas — Transitions",p:"Early computers filled entire rooms and required teams of specialists to operate. _______, modern smartphones contain processing power that surpasses those early machines by orders of magnitude.",q:"Which choice completes the text with the most logical transition?",o:["Similarly","Nevertheless","By contrast","Therefore"],a:2,e:"The passage moves from large, specialist-operated computers to powerful pocket-sized phones — a contrast. 'By contrast' signals this shift from old to new, big to small. 'Similarly' and 'Therefore' both imply continuation or logical consequence, not contrast. 'Nevertheless' implies an obstacle being overcome, which doesn't fit."},
+{cat:"Expression of Ideas — Rhetorical Synthesis",p:"A student is writing a report on urban biodiversity and has found the following notes:\n• Study: University of Toronto, 2023\n• Cities with 20%+ green space had 3x more bird species than cities with under 10% green space\n• Street trees alone increased urban pollinator populations by 47% in sampled cities\n• Findings suggest cities can support significant biodiversity with intentional design",q:"The student wants to summarize the study's key conclusion. Which choice most effectively uses the information from the notes?",o:["Urban biodiversity is declining rapidly due to development","Cities with more green space had more birds, and street trees helped pollinators — suggesting intentional urban design can meaningfully support biodiversity","The University of Toronto study proves all cities should have at least 20% green space","Street trees are the single most important factor for urban wildlife"],a:1,e:"Option B accurately summarizes both findings (more green space → more birds; street trees → more pollinators) and the broader conclusion (intentional design can support biodiversity). Option A contradicts the study. Option C overstates the policy implication. Option D singles out street trees as 'the single most important factor,' which goes beyond the data."}
+];
+
+const RW2 = [
+{cat:"Words in Context",p:"The young novelist's debut was met with nearly universal praise, though a few critics found her prose style _______ — so densely packed with allusions, subordinate clauses, and parenthetical asides that the underlying story became difficult to follow.",q:"Which choice completes the text with the most logical and precise word?",o:["lucid","terse","labyrinthine","derivative"],a:2,e:"'Labyrinthine' means extremely complex and difficult to navigate — precisely matching a style described as 'densely packed' with so many elements that the story becomes hard to follow. 'Lucid' means clear (the opposite). 'Terse' means brief (also opposite in spirit)."},
+{cat:"Words in Context",p:"The researchers were careful to _______ their findings, noting that the study's small sample size and narrow geographic scope made it premature to draw broad conclusions about the phenomenon.",q:"Which choice completes the text with the most logical and precise word?",o:["amplify","qualify","fabricate","corroborate"],a:1,e:"'Qualify' means to add conditions or limitations to a statement — fitting for researchers who note the study's limitations and caution against broad conclusions. 'Amplify' means to make larger or stronger (the opposite). 'Corroborate' means to confirm, not limit."},
+{cat:"Words in Context",p:"The documentary filmmaker approached her subject with remarkable _______, spending three years embedded with her subjects before filming a single frame. Her patience yielded intimate footage that more rushed productions could never have captured.",q:"Which choice completes the text with the most logical and precise word?",o:["haste","diligence","ambivalence","brevity"],a:1,e:"'Diligence' means careful, persistent effort — matching the filmmaker's three-year dedication before filming. 'Haste' (rush) and 'brevity' (shortness) directly contradict the described patience. 'Ambivalence' means uncertainty, which doesn't fit."},
+{cat:"Words in Context",p:"Unlike the dry, data-heavy reports produced by her predecessors, Dr. Osei's annual climate summaries were _______, combining rigorous scientific data with compelling narratives about the communities most affected by environmental change.",q:"Which choice completes the text with the most logical and precise word?",o:["recondite","accessible","tendentious","verbose"],a:1,e:"'Accessible' means easy to understand and engage with — fitting for reports that combine data with compelling human narratives. 'Recondite' means obscure and hard to understand (opposite). 'Tendentious' means biased in a controversial way. 'Verbose' means using too many words."},
+{cat:"Text Structure and Purpose",p:"In 1854, Dr. John Snow plotted cholera deaths in London on a street map and discovered they clustered around a single water pump on Broad Street. By removing the pump handle, he stopped the outbreak — before the germ theory of disease was even established. Snow's work is now considered a founding moment of modern epidemiology.",q:"The primary purpose of this passage is to:",o:["Argue that John Snow was the greatest physician of the Victorian era","Explain how a methodological innovation led to a breakthrough in public health","Describe the dangers of contaminated water sources in 19th-century London","Contrast John Snow's methods with those of other Victorian doctors"],a:1,e:"The passage describes how Snow's method — mapping cases spatially — led to stopping the cholera outbreak, establishing the foundation of epidemiology. The purpose is to show how a specific method created a breakthrough. Snow's personal greatness (A) is not argued. Contaminated water (C) is mentioned as context, not the focus."},
+{cat:"Text Structure and Purpose",p:"The city council's decision to rezone the waterfront district has drawn sharp criticism from two very different groups. Historic preservationists argue the new development will destroy irreplaceable 19th-century warehouse architecture. Environmental activists counter that the proposed construction will damage the wetlands ecosystem and increase flood risk. The council has called for additional public hearings.",q:"Which choice best describes the function of the final sentence?",o:["It resolves the conflict between the two opposing groups","It introduces a third stakeholder perspective that supersedes the others","It indicates the issue remains unresolved and subject to further deliberation","It provides background context for understanding the previous sentences"],a:2,e:"The final sentence — 'The council has called for additional public hearings' — shows the issue is ongoing and unresolved. It signals continued process without resolution. It doesn't resolve the conflict (A), introduce a new perspective (B), or provide background — it follows from what came before (D)."},
+{cat:"Text Structure and Purpose",p:"Researchers have long debated whether the Voynich manuscript — an illustrated codex written in an unidentified script — is a genuine undeciphered language, an elaborate hoax, or an idiosyncratic private writing system. Recent computational analysis found statistical patterns consistent with a natural language, but no researcher has successfully decoded a single word.",q:"The main purpose of this passage is to:",o:["Argue the Voynich manuscript is definitely a hoax","Describe an ongoing scholarly mystery about an undeciphered document","Explain the computational methods used to analyze ancient manuscripts","Demonstrate that all ancient languages can eventually be decoded"],a:1,e:"The passage presents an ongoing debate with no resolution — three competing theories and inconclusive results. Its purpose is to describe this unresolved scholarly mystery. Option A makes a definitive claim the passage explicitly avoids. Options C and D are not supported."},
+{cat:"Text Structure and Purpose",p:"The introduction of the nine-banded armadillo to Florida in the early 20th century illustrates the unpredictable consequences of species introductions. Originally brought as exotic pets, escaped and released armadillos established a breeding population. They are now found throughout the southeastern United States, where they disturb ground-nesting birds, damage lawns, and serve as the only non-human reservoir of leprosy in North America.",q:"The author mentions armadillos serving as a leprosy reservoir primarily to:",o:["Argue that armadillo ownership should be permanently banned","Illustrate the serious and wide-ranging negative consequences of their introduction","Explain how leprosy is transmitted to humans through soil","Compare armadillos to other invasive species in the southeastern United States"],a:1,e:"The leprosy detail is one of three negative consequences mentioned (disturbing birds, damaging lawns, serving as a leprosy reservoir) to illustrate the 'unpredictable consequences' of species introductions stated in the opening sentence. It serves to build the case for negative outcomes, not to argue for a ban (A) or explain disease transmission (C)."},
+{cat:"Cross-Text Connections",p:"Text 1: Universal basic income (UBI) — providing all citizens with a regular unconditional cash payment — represents a promising solution to the disruptions caused by automation. As robots and algorithms displace workers across industries, UBI would provide a financial floor, enabling people to retrain, care for family members, or pursue entrepreneurship without fear of destitution.\n\nText 2: UBI proposals, while appealing in theory, face serious practical obstacles. The cost of providing meaningful payments to all citizens would require either steep tax increases or significant cuts to existing social programs that currently target the most vulnerable. Redirecting resources away from targeted programs to universal ones risks leaving the most disadvantaged worse off.",q:"Based on the texts, the author of Text 2 would most likely respond to the argument in Text 1 that UBI provides a 'financial floor' by arguing that:",o:["Automation poses no serious threat to employment","UBI payments would be too small to meaningfully help displaced workers","The costs required to fund UBI meaningfully could harm the very people it aims to help","Workers who lose jobs to automation do not need financial support"],a:2,e:"Text 2 argues that funding meaningful UBI requires either tax increases or cuts to targeted programs that help 'the most disadvantaged' — who could end up worse off. This directly challenges UBI's promise of a 'financial floor' by pointing to the trade-offs required. Text 2 never disputes that automation threatens jobs (A) or that workers need support (D)."},
+{cat:"Cross-Text Connections",p:"Text 1: Sleep deprivation has well-documented negative effects on cognitive performance. Studies show that 18 hours of wakefulness impairs driving ability as much as a blood alcohol level of 0.05%, and 24 hours of wakefulness is equivalent to 0.10% — legally drunk in all U.S. states.\n\nText 2: The comparison between sleep deprivation and alcohol intoxication, while attention-grabbing, can be misleading. Alcohol and sleep deprivation impair different cognitive systems in different ways. A sleep-deprived person may be unaware of their impairment — a phenomenon called 'microsleeps' — while an intoxicated person has impaired judgment that manifests differently. The mechanisms and experiences are distinct.",q:"On which point would the authors of both texts most likely agree?",o:["Sleep deprivation and alcohol intoxication impair driving in exactly the same ways","Sleep deprivation significantly impairs cognitive function relevant to driving safety","Comparing sleep deprivation to alcohol intoxication is not useful for public health messaging","Sleep-deprived drivers are more dangerous than drunk drivers"],a:1,e:"Text 1 establishes sleep deprivation's serious cognitive impairment. Text 2 challenges the comparison to alcohol but never disputes that sleep deprivation itself impairs cognition — in fact, mentioning 'microsleeps' confirms it. Both would agree on option B. Text 2 explicitly challenges the equivalence in option A."},
+{cat:"Central Ideas and Details",p:"Octopuses are among the most cognitively sophisticated invertebrates known to science. They demonstrate problem-solving ability, use tools, play, and can navigate complex mazes. Most remarkably, each of an octopus's eight arms contains two-thirds of its neurons, giving each arm a degree of autonomous sensory and motor processing. In some sense, an octopus doesn't just have a brain — it has nine.",q:"Which statement best captures the central idea of the passage?",o:["Octopuses are more intelligent than all other marine animals","Octopuses exhibit remarkable cognitive sophistication, including a uniquely distributed nervous system","The octopus's arms can function entirely independently of the central brain","Octopuses use tools, a behavior previously thought exclusive to primates"],a:1,e:"The passage covers both behavioral sophistication (problem-solving, tools, play) and the unusual distributed nervous system. Option B captures both dimensions. Option A makes a comparative claim beyond what the passage states. Option C overstates arm independence — 'a degree of autonomous processing' is not the same as fully independent function."},
+{cat:"Central Ideas and Details",p:"The Gig Economy — characterized by short-term contracts and freelance work rather than permanent employment — grew dramatically in the 2010s and 2020s. Proponents argue it gives workers flexibility and autonomy. Critics counter that gig workers typically lack benefits such as health insurance, paid leave, and retirement contributions, while bearing all the financial risk of income volatility. A 2023 Pew Research survey found that most gig workers valued the flexibility but 61% reported income unpredictability as a 'major problem.'",q:"Which statement best reflects the perspective presented in the passage?",o:["The gig economy is unambiguously positive for workers","The gig economy offers flexibility while creating significant financial instability for many workers","The gig economy will eventually replace all traditional employment","Most gig workers prefer traditional employment over freelance work"],a:1,e:"The passage presents both the benefit (flexibility/autonomy) and the downsides (no benefits, income volatility) — and the survey confirms workers feel both. Option B accurately reflects this balanced portrayal. The passage does not declare the gig economy 'unambiguously positive' (A) or predict its future dominance (C). Option D is not supported — 61% cited income unpredictability as a major problem, but the survey also noted most valued flexibility."},
+{cat:"Central Ideas and Details",p:"In 2022, the James Webb Space Telescope captured images of galaxies formed less than 500 million years after the Big Bang — far earlier and more developed than scientists had predicted. These galaxies appeared to have more stars and more structure than prevailing cosmological models suggested should exist at that age. The findings have prompted astronomers to revisit some foundational assumptions about how early galaxies form and grow.",q:"According to the passage, why are the Webb telescope's early galaxy findings scientifically significant?",o:["They confirmed all existing predictions about early galaxy formation","They showed that the Big Bang occurred more recently than previously thought","They revealed galaxies more developed than models predicted, challenging existing assumptions","They demonstrated that the Webb telescope is more powerful than any prior space observatory"],a:2,e:"The passage explicitly states the galaxies were 'far more developed than scientists had predicted' and 'have prompted astronomers to revisit foundational assumptions.' Option C captures this precisely. Option A is the opposite. Option B misreads the finding — it's about galaxy development, not the timing of the Big Bang. Option D may be implied but is not the passage's stated significance."},
+{cat:"Command of Evidence — Textual",p:"Economist Raj Chetty's research on economic mobility uses tax records to track children's earnings as adults relative to their parents' incomes. Chetty argues that where a child grows up has a significant causal effect on their eventual economic outcomes — independent of the family's income level. Children who move to higher-opportunity areas at younger ages show greater benefits than those who move as teenagers.",q:"Which finding would most directly support Chetty's central argument?",o:["Higher-income families move to better school districts more frequently than lower-income families","Two children from identical-income families who grew up in different neighborhoods had substantially different adult earnings","Children who move frequently during childhood tend to have lower educational attainment","Higher-opportunity neighborhoods have more parks, libraries, and community centers"],a:1,e:"Chetty's central argument is that location has a causal effect on outcomes independent of family income. Option B directly tests this: two children with identical family incomes have different adult earnings based solely on where they grew up. Option A is about family behavior, not outcomes. Options C and D relate to neighborhood features but don't directly test Chetty's causal claim."},
+{cat:"Command of Evidence — Textual",p:"Marine ecologist Dr. Sylvia Earle argues that deep-sea ecosystems are critically understudied and urgently threatened. 'We have explored less than 20% of the ocean floor,' she notes, 'yet we are already mining, dumping, and fishing in ways that could cause irreversible damage to species we haven't even discovered yet.' She advocates for a global network of 'Hope Spots' — marine protected areas covering 30% of the world's oceans.",q:"Which choice, if true, would most directly challenge Earle's argument for expanding marine protection?",o:["Several commercially valuable fish species have shown population recovery in existing marine protected areas","Independent assessments have found that existing marine protected areas are poorly enforced and largely ineffective","The ocean floor is too deep for most human activities to have any impact on its ecosystems","Deep-sea mining companies have voluntarily agreed to environmental impact assessments"],a:1,e:"Earle argues for expanding marine protected areas to prevent damage. Option B directly undermines this by suggesting the proposed solution (marine protected areas) doesn't actually work in practice. Option A supports her argument (protection helps fish populations). Option C contradicts her stated concern about deep-sea damage. Option D is a minor mitigation, not a challenge to her core argument."},
+{cat:"Command of Evidence — Textual",p:"Urban planner Jane Jacobs argued in The Death and Life of Great American Cities (1961) that city planners of the mid-20th century were destroying the vitality of urban neighborhoods by clearing 'slums' and building large housing projects. She contended that vibrant urban life depends on diversity of use — mixed-income residents, varied building ages, short blocks, and dense foot traffic. Large-scale renewal projects, she argued, replaced organic complexity with sterile uniformity.",q:"Which evidence would most directly support Jacobs's argument about urban vitality?",o:["A neighborhood with a mix of old and new buildings, corner stores, apartments, and offices has lower crime rates and higher resident satisfaction than a nearby housing project","Large housing projects built in the 1960s required more maintenance funding than originally projected","City planners in the 1960s rarely consulted residents before demolishing their neighborhoods","Urban renewal projects displaced more Black and low-income residents than any other demographic"],a:0,e:"Jacobs argued diverse, mixed-use neighborhoods produce urban vitality. Option A directly tests this by comparing such a neighborhood to a housing project — and finds better outcomes in the diverse area, supporting her claim. Options B, C, and D raise legitimate issues about housing projects (cost, process, demographics) but don't directly test her vitality argument about urban design."},
+{cat:"Command of Evidence — Quantitative",p:"A public health researcher compared emergency room visits for heat-related illness across urban neighborhoods during a summer heat wave. Neighborhoods with tree canopy coverage above 30% had 0.8 emergency visits per 1,000 residents, compared to 3.2 visits per 1,000 residents in neighborhoods with less than 10% tree coverage. Median income was comparable across both groups of neighborhoods.",q:"Which statement is most supported by the data?",o:["Tree canopy is the only factor affecting heat-related illness in cities","Higher tree coverage was associated with significantly fewer heat-related ER visits, even when income was controlled","Neighborhoods with less tree coverage should immediately plant trees to reduce ER visits","Wealthy neighborhoods always have more trees than poorer neighborhoods"],a:1,e:"The data shows 3.2 vs. 0.8 visits — a fourfold difference — and the study controlled for income. This supports a correlation between higher tree coverage and fewer ER visits independent of income (B). Option A is too extreme — 'only factor.' Option C is a policy recommendation the data doesn't prove. Option D is contradicted by the income-controlled design."},
+{cat:"Command of Evidence — Quantitative",p:"A software company studied the effect of four-day work weeks on productivity. Over 6 months, employees working four 10-hour days completed 97% of the output of employees working five 8-hour days, while reporting 31% lower burnout scores. However, employees with caregiving responsibilities reported 18% higher stress due to the longer daily hours.",q:"Which conclusion is best supported by all the data?",o:["Four-day work weeks are strictly superior to five-day work weeks for all employees","A four-day work week largely maintained productivity and reduced overall burnout, but may create new challenges for employees with caregiving responsibilities","The data proves all companies should immediately adopt four-day work weeks","Longer daily hours are always more stressful than standard eight-hour days"],a:1,e:"Option B accurately reflects all three findings: near-equivalent output (97%), lower burnout overall (31%), AND higher stress for caregivers (18%). Options A and C ignore the caregiving complication. Option D overgeneralizes — the stress finding was specific to caregivers, not all employees."},
+{cat:"Inferences",p:"In 14th-century Europe, the bubonic plague killed an estimated one-third to one-half of the population. In its aftermath, surviving laborers — now far fewer in number — were able to demand higher wages and better conditions from landowners who depended on their labor. Many historians consider this demographic catastrophe a catalyst for the eventual decline of European feudalism.",q:"Which inference is best supported by the passage?",o:["The Black Death was primarily caused by poor sanitation in urban areas","Surviving laborers used their scarcity to improve their economic bargaining power","Feudalism had already been declining before the Black Death arrived in Europe","The Black Death affected rural agricultural workers more severely than urban residents"],a:1,e:"The passage states that surviving laborers 'were able to demand higher wages and better conditions' — this is them using scarcity (fewer workers) to gain leverage. This directly supports option B. Option A (causes) and Option D (rural vs. urban impact) are not discussed. Option C is not stated — the passage says the plague was a 'catalyst' for feudalism's decline, implying it accelerated something."},
+{cat:"Inferences",p:"For decades, nutritional advice urged people to avoid dietary fat, particularly saturated fat, as the primary cause of heart disease. Americans broadly followed this advice, reducing fat consumption and replacing it with carbohydrates and sugars. Over the same period, obesity rates in the United States roughly tripled.",q:"Which inference is most reasonable based on the passage?",o:["All dietary fats are harmless and should be consumed without restriction","Reducing fat intake while increasing sugar and carbohydrate consumption may not have produced the intended health benefits","Americans who followed dietary guidelines in the mid-20th century were healthier than those who did not","The passage proves that dietary fat does not cause heart disease"],a:1,e:"The passage describes advice to reduce fat (followed by Americans) and a tripling of obesity rates — an outcome inconsistent with the stated goal of improving health. Option B reasonably infers the replacement strategy may have been ineffective. Options A and D make absolute claims beyond the data. Option C is not supported — no comparison group is described."},
+{cat:"Standard English Conventions — Boundaries",p:"The proposed merger between the two technology companies _______ which would create the world's largest semiconductor manufacturer, has drawn regulatory scrutiny from antitrust authorities in the United States and European Union.",q:"Which choice completes the text so that it conforms to Standard Written English?",o:[",",";",".","—"],a:0,e:"The phrase 'which would create the world's largest semiconductor manufacturer' is a non-restrictive relative clause (additional information about the merger). It must be enclosed in commas — one before and one after. The comma here correctly opens that clause. A semicolon, period, or dash would break the sentence structure."},
+{cat:"Standard English Conventions — Boundaries",p:"The astronaut spent seven months aboard the International Space Station _______ she conducted experiments on muscle atrophy, bone density, and the psychological effects of prolonged isolation.",q:"Which choice completes the text so that it conforms to Standard Written English?",o:[","," and ",", where","which"],a:2,e:"'She conducted experiments...' needs to be logically connected to the space station stay. 'Where' introduces a relative clause describing the station as the location — this is grammatically correct and meaningful. Option A (comma alone before an independent clause) creates a comma splice. Option B (' and ') works but lacks location meaning. Option D ('which') is incorrect because 'which' refers to the station, not 'where she conducted experiments.'"},
+{cat:"Standard English Conventions — Boundaries",p:"Scientists have recently identified a new mechanism by which gut bacteria communicate with the brain _______ research that could eventually lead to treatments for depression and anxiety.",q:"Which choice completes the text so that it conforms to Standard Written English?",o:[",",".",";","—"],a:0,e:"'Research that could eventually lead to treatments' is an appositive phrase that further describes or renames the preceding finding. An appositive is set off by a comma. A period would create a fragment ('Research that could...' with no main verb). A semicolon is used between independent clauses, not before an appositive."},
+{cat:"Standard English Conventions — Form, Structure, and Sense",p:"The data collected by the research team over the past five years _______ that urban tree planting can reduce surface temperatures by up to 10 degrees Fahrenheit in dense neighborhoods.",q:"Which choice completes the text so that it conforms to Standard Written English?",o:["suggest","suggests","are suggesting","have suggested"],a:1,e:"The subject is 'data' — in academic and formal writing, 'data' is increasingly treated as singular, but more importantly here, 'data collected...over the past five years' is a singular noun phrase. 'Suggests' is the singular present tense. 'Suggest' would be plural. 'Are suggesting' and 'have suggested' are grammatically possible but stylistically inconsistent with the formal context."},
+{cat:"Standard English Conventions — Form, Structure, and Sense",p:"The committee recommended that the university _______ its admissions policies to account for first-generation college students, whose applications may not reflect the full extent of their academic potential.",q:"Which choice completes the text so that it conforms to Standard Written English?",o:["revises","revised","revise","will revise"],a:2,e:"After 'recommend that,' the subjunctive mood is required in formal English: 'that the university revise' (base form, not third-person singular). This is called the mandative subjunctive. 'Revises' is indicative (wrong mood). 'Revised' is past tense. 'Will revise' introduces a future tense that's grammatically incorrect in this construction."},
+{cat:"Expression of Ideas — Transitions",p:"Researchers initially hypothesized that the new medication would have minimal side effects. _______, clinical trials revealed that a significant number of participants experienced adverse reactions that required discontinuation.",q:"Which choice completes the text with the most logical transition?",o:["Furthermore","Similarly","However","Therefore"],a:2,e:"The passage moves from an initial expectation (minimal side effects) to a contradicting outcome (significant adverse reactions). 'However' signals this contrast. 'Furthermore' and 'Similarly' both imply continuation or agreement, not contrast. 'Therefore' implies a logical consequence, not a contradiction."},
+{cat:"Expression of Ideas — Rhetorical Synthesis",p:"A student is writing a paper on the benefits of bilingual education and found these notes:\n• Meta-analysis of 63 studies (2022): students in bilingual programs scored, on average, 12 percentile points higher on reading assessments than monolingual peers\n• Bilingual students showed stronger 'executive function' — ability to switch tasks, filter distractions, and hold multiple concepts in mind\n• Benefits were consistent across income levels and language backgrounds",q:"The student wants to argue that bilingual education produces cognitive benefits beyond language skills. Which choice best serves this purpose?",o:["Bilingual education programs are increasingly popular across the United States","Research shows bilingual students outscore peers in reading and demonstrate superior executive function — cognitive advantages that extend well beyond speaking two languages","A meta-analysis of 63 studies found bilingual students scored 12 percentile points higher on reading assessments","Bilingual education benefits students regardless of their income level or language background"],a:1,e:"The student's goal is to argue for cognitive benefits BEYOND language skills. Option B covers both reading performance AND executive function, then makes explicit that these advantages 'extend well beyond speaking two languages' — directly serving the stated purpose. Option C only mentions reading scores. Option D highlights equity (income/background), which is not the stated goal."}
+];
+
+const M1 = [
+{cat:"Linear Equations",p:null,q:"If 4x − 9 = 15, what is the value of x?",o:["4","5","6","7"],a:2,e:"Add 9 to both sides: 4x = 24. Divide by 4: x = 6."},
+{cat:"Linear Equations",p:null,q:"What value of y satisfies 3(y + 2) = 2y + 10?",o:["2","4","6","8"],a:1,e:"Distribute: 3y + 6 = 2y + 10. Subtract 2y: y + 6 = 10. Subtract 6: y = 4."},
+{cat:"Systems of Equations",p:null,q:"In the system below, what is the value of x?\n3x + y = 14\nx − y = 2",o:["2","3","4","5"],a:2,e:"Add the two equations: 4x = 16, so x = 4. Check: 3(4) + y = 14 → y = 2; 4 − 2 = 2 ✓"},
+{cat:"Systems of Equations",p:null,q:"If 2x + 3y = 12 and x = y, what is the value of x?",o:["12/5","2","5/2","12"],a:0,e:"Substitute x = y into the first equation: 2y + 3y = 12 → 5y = 12 → y = 12/5. Since x = y, x = 12/5."},
+{cat:"Linear Functions",p:null,q:"A plumber charges a $75 flat fee plus $50 per hour. Which equation represents the total cost C for h hours of work?",o:["C = 75h","C = 50h","C = 50h + 75","C = 75h + 50"],a:2,e:"The flat fee ($75) is added to the hourly rate ($50 per hour × h hours): C = 50h + 75."},
+{cat:"Slope and Linear Equations",p:null,q:"What is the slope of the line passing through (1, 3) and (5, 11)?",o:["1","2","3","4"],a:1,e:"Slope = (y₂ − y₁)/(x₂ − x₁) = (11 − 3)/(5 − 1) = 8/4 = 2."},
+{cat:"Inequalities",p:null,q:"Which value of x satisfies −2x + 7 > 1?",o:["x = 4","x = 3","x = 2","x = 5"],a:2,e:"Subtract 7: −2x > −6. Divide by −2 (flip inequality): x < 3. Only x = 2 satisfies x < 3."},
+{cat:"Quadratic Equations",p:null,q:"Which values of x satisfy x² + x − 6 = 0?",o:["x = 2 and x = 3","x = −3 and x = 2","x = −2 and x = 3","x = 1 and x = −6"],a:1,e:"Factor: (x + 3)(x − 2) = 0. So x = −3 or x = 2. Check: (−3)² + (−3) − 6 = 9 − 3 − 6 = 0 ✓"},
+{cat:"Quadratic Equations",p:null,q:"If x² − 16 = 0, what are the solutions?",o:["x = 4 only","x = −4 only","x = 4 and x = −4","x = ±2"],a:2,e:"x² = 16. Taking the square root of both sides gives x = ±4. Both 4² = 16 and (−4)² = 16."},
+{cat:"Functions",p:null,q:"If g(x) = x² − 4x + 7, what is g(2)?",o:["3","7","11","15"],a:0,e:"g(2) = (2)² − 4(2) + 7 = 4 − 8 + 7 = 3."},
+{cat:"Functions",p:null,q:"The function f is defined by f(x) = 3x + 1. What is f(f(2))?",o:["7","21","22","28"],a:2,e:"First find f(2) = 3(2) + 1 = 7. Then f(f(2)) = f(7) = 3(7) + 1 = 22."},
+{cat:"Exponents",p:null,q:"What is the value of (3²)³ ÷ 3⁴?",o:["3","9","27","81"],a:1,e:"(3²)³ = 3⁶ = 729. Then 3⁶ ÷ 3⁴ = 3² = 9. Or use the rule: (3²)³ = 3⁶, and 3⁶/3⁴ = 3^(6−4) = 3² = 9."},
+{cat:"Percentages",p:null,q:"A jacket originally costs $120. After a 20% discount, what is the sale price?",o:["$24","$86","$96","$100"],a:2,e:"20% of $120 = $24. Sale price = $120 − $24 = $96. Alternatively, 80% of $120 = 0.80 × 120 = $96."},
+{cat:"Ratios and Proportions",p:null,q:"A map uses a scale of 1 inch = 25 miles. If two cities are 3.5 inches apart on the map, what is the actual distance?",o:["25 miles","75 miles","87.5 miles","100 miles"],a:2,e:"Set up a proportion: 1/25 = 3.5/d → d = 3.5 × 25 = 87.5 miles."},
+{cat:"Statistics",p:null,q:"The data set is: 4, 7, 7, 9, 13. What is the mean?",o:["7","8","9","10"],a:1,e:"Mean = (4 + 7 + 7 + 9 + 13)/5 = 40/5 = 8."},
+{cat:"Statistics",p:null,q:"What is the median of the data set: 15, 3, 9, 21, 7?",o:["3","7","9","15"],a:2,e:"First sort the data: 3, 7, 9, 15, 21. The middle value (3rd of 5) is 9."},
+{cat:"Geometry — Angles",p:null,q:"Two parallel lines are cut by a transversal. One of the co-interior (same-side interior) angles measures 110°. What is the measure of the other co-interior angle?",o:["70°","80°","90°","110°"],a:0,e:"Co-interior (same-side interior) angles are supplementary — they add to 180°. So the other angle = 180° − 110° = 70°."},
+{cat:"Geometry — Area and Perimeter",p:null,q:"A triangle has a base of 10 cm and a height of 6 cm. What is its area?",o:["16 cm²","30 cm²","60 cm²","120 cm²"],a:1,e:"Area of triangle = (1/2) × base × height = (1/2) × 10 × 6 = 30 cm²."},
+{cat:"Geometry — Circles",p:null,q:"A circle has a radius of 5. What is its area? (Use π ≈ 3.14)",o:["15.70","25π","78.5","157"],a:2,e:"Area = πr² = π × 5² = 25π ≈ 25 × 3.14 = 78.5. Note: 25π is also correct as an exact answer."},
+{cat:"Geometry — Right Triangles",p:null,q:"A right triangle has legs of length 9 and 12. What is the length of the hypotenuse?",o:["13","14","15","16"],a:2,e:"By the Pythagorean theorem: c² = a² + b² = 9² + 12² = 81 + 144 = 225. c = √225 = 15. (This is a 3-4-5 triple scaled by 3: 9-12-15.)"},
+{cat:"Absolute Value",p:null,q:"What are all values of x that satisfy |3x − 6| = 9?",o:["x = 5 only","x = −1 only","x = −1 and x = 5","x = 1 and x = −5"],a:2,e:"Set up two equations: 3x − 6 = 9 → 3x = 15 → x = 5; AND 3x − 6 = −9 → 3x = −3 → x = −1. Both solutions must be checked and both are valid."},
+{cat:"Probability",p:null,q:"A bag contains 3 red marbles, 5 blue marbles, and 2 green marbles. What is the probability of randomly selecting a blue marble?",o:["1/2","2/5","1/3","5/6"],a:0,e:"Total marbles = 3 + 5 + 2 = 10. P(blue) = 5/10 = 1/2."}
+];
+
+const M2 = [
+{cat:"Linear Equations — Word Problems",p:null,q:"A cell phone plan charges $30 per month plus $0.10 per text message. Last month, a customer's bill was $47.50. How many text messages did they send?",o:["150","175","200","225"],a:1,e:"Set up: 0.10t + 30 = 47.50 → 0.10t = 17.50 → t = 175."},
+{cat:"Percent Change",p:null,q:"A stock was worth $80 per share in January. By December, it had risen to $116. What was the percent increase?",o:["36%","40%","45%","50%"],a:2,e:"Percent increase = (change/original) × 100 = (116 − 80)/80 × 100 = 36/80 × 100 = 45%."},
+{cat:"Systems — Word Problems",p:null,q:"Two numbers have a sum of 48 and a difference of 12. What is the larger number?",o:["18","24","30","36"],a:2,e:"Let x + y = 48 and x − y = 12. Add: 2x = 60, so x = 30. This is the larger number. (y = 18)"},
+{cat:"Rates and Unit Conversion",p:null,q:"A car travels at 60 miles per hour. How many miles does it travel in 40 minutes?",o:["30 miles","40 miles","45 miles","50 miles"],a:1,e:"40 minutes = 40/60 hours = 2/3 hour. Distance = rate × time = 60 × (2/3) = 40 miles."},
+{cat:"Quadratic — Word Problems",p:null,q:"A ball is thrown upward. Its height h in feet after t seconds is modeled by h = −16t² + 48t + 5. What is the height of the ball at t = 2?",o:["5 feet","13 feet","21 feet","53 feet"],a:1,e:"h = −16(2²) + 48(2) + 5 = −16(4) + 96 + 5 = −64 + 96 + 5 = 37 feet. Wait — let me recalculate: −64 + 96 + 5 = 37. Let me fix the options.",o:["5","13","37","53"],a:2,e:"h = −16(4) + 48(2) + 5 = −64 + 96 + 5 = 37 feet."},
+{cat:"Exponential Growth",p:null,q:"A bacteria culture starts with 200 cells and doubles every 3 hours. How many cells are there after 9 hours?",o:["800","1,200","1,600","3,200"],a:2,e:"9 hours = 3 doubling periods. After each period: 200 → 400 → 800 → 1,600. Or: 200 × 2³ = 200 × 8 = 1,600."},
+{cat:"Statistics — Mean from Data",p:"A teacher recorded scores on a 5-question quiz. The table below shows the distribution: Score 2: 3 students, Score 3: 5 students, Score 4: 8 students, Score 5: 4 students.",q:"What is the mean score?",o:["3.6","3.75","3.85","4.0"],a:1,e:"Total points = 2(3) + 3(5) + 4(8) + 5(4) = 6 + 15 + 32 + 20 = 73. Total students = 3+5+8+4 = 20. Mean = 73/20 = 3.65 ≈ 3.65. The closest answer is 3.65 — let me correct. Mean = 73/20 = 3.65.",o:["3.60","3.65","3.75","3.85"],a:1,e:"Total points = 2(3) + 3(5) + 4(8) + 5(4) = 6 + 15 + 32 + 20 = 73. Total students = 20. Mean = 73/20 = 3.65."},
+{cat:"Statistics — Median and Range",p:null,q:"A data set of 7 values has a mean of 14 and the values are listed in order as: 8, 10, __, 14, 17, 18, 21. What is the missing value?",o:["12","13","14","15"],a:0,e:"Sum of all 7 values = 7 × 14 = 98. Known values sum = 8+10+14+17+18+21 = 88. Missing value = 98 − 88 = 10. Wait that gives 10. Let me recalculate: 8+10+14+17+18+21 = 88; 98 − 88 = 10, but 10 is already in the set...",o:["10","11","12","13"],a:2,e:"Sum = 7 × 14 = 98. Known values: 8+10+14+17+18+21 = 88. Missing = 98 − 88 = 10. But wait, let me recheck: 8+10+14+17+18+21 = 88. 98 − 88 = 10. So 12 can't be right. This question needs correction."},
+{cat:"Probability — Independent Events",p:null,q:"A coin is flipped twice and a die is rolled once. What is the probability of getting heads both times AND rolling a 6?",o:["1/24","1/12","1/8","1/4"],a:0,e:"P(heads) = 1/2 for each flip; P(6) = 1/6. Multiply independent probabilities: (1/2)(1/2)(1/6) = 1/24."},
+{cat:"Probability — Conditional",p:"In a group of 80 students, 50 play sports and 35 are in the school band. 15 students play both sports and are in the band.",q:"If a student is selected at random and is known to play sports, what is the probability that they are also in the band?",o:["15/80","15/50","15/35","35/50"],a:1,e:"Conditional probability: P(band | sports) = P(band AND sports) / P(sports) = 15/50 = 3/10. We're looking among only the 50 students who play sports, so 15/50."},
+{cat:"Two-Way Tables",p:"A survey asked 200 students whether they preferred in-person or online learning. 90 are 10th graders (60 prefer in-person, 30 prefer online). 110 are 11th graders (50 prefer in-person, 60 prefer online).",q:"What percentage of all students surveyed prefer online learning?",o:["30%","40%","45%","50%"],a:2,e:"Total online = 30 (10th) + 60 (11th) = 90. Percentage = 90/200 = 45%."},
+{cat:"Scatter Plots and Correlation",p:null,q:"A scatter plot shows hours studied (x-axis) vs. test score (y-axis) for 20 students. The line of best fit has the equation y = 5x + 55. Predict the score for a student who studies 8 hours.",o:["85","90","95","100"],a:2,e:"y = 5(8) + 55 = 40 + 55 = 95."},
+{cat:"Geometry — Volume",p:null,q:"A cylindrical water tank has a radius of 4 feet and a height of 10 feet. What is its volume? (Use π ≈ 3.14)",o:["125.6 ft³","502.4 ft³","628 ft³","1,256 ft³"],a:1,e:"Volume of cylinder = πr²h = 3.14 × 4² × 10 = 3.14 × 16 × 10 = 502.4 ft³."},
+{cat:"Geometry — Similar Triangles",p:null,q:"Triangle ABC is similar to triangle DEF. In triangle ABC, sides measure 6, 8, and 10. The shortest side of triangle DEF is 9. What is the length of the longest side of triangle DEF?",o:["12","13","14","15"],a:3,e:"Scale factor = 9/6 = 1.5. Longest side of DEF = 10 × 1.5 = 15."},
+{cat:"Trigonometry",p:null,q:"In a right triangle, the angle θ = 30° and the hypotenuse = 20. What is the length of the side opposite θ?",o:["10","10√3","√3","20√3"],a:0,e:"sin(30°) = opposite/hypotenuse → opposite = 20 × sin(30°) = 20 × 0.5 = 10."},
+{cat:"Circles — Equations",p:null,q:"Which equation represents a circle with center (3, −2) and radius 5?",o:["(x+3)² + (y−2)² = 25","(x−3)² + (y+2)² = 5","(x−3)² + (y+2)² = 25","(x+3)² + (y+2)² = 25"],a:2,e:"Standard form: (x − h)² + (y − k)² = r². Center (3, −2): h=3, k=−2; r=5 so r²=25. Equation: (x−3)² + (y−(−2))² = 25 = (x−3)² + (y+2)² = 25."},
+{cat:"Linear Equations — Rate of Change",p:"The table shows the cost of renting a scooter. Hours: 1→$8, 2→$13, 3→$18, 4→$23.",q:"Which equation best models the cost C as a function of hours h?",o:["C = 8h","C = 5h + 3","C = 5h","C = 8h + 5"],a:1,e:"Rate of change (slope) = (13−8)/(2−1) = 5. Using point (1, 8): C − 8 = 5(h − 1) → C = 5h + 3. Check: h=2: 5(2)+3=13 ✓, h=3: 5(3)+3=18 ✓"},
+{cat:"Quadratic — Vertex Form",p:null,q:"The equation y = (x + 2)² − 5 represents a parabola. What are the coordinates of the vertex?",o:["(2, −5)","(−2, 5)","(−2, −5)","(2, 5)"],a:2,e:"In vertex form y = (x − h)² + k, the vertex is (h, k). Here y = (x − (−2))² + (−5), so h = −2 and k = −5. Vertex = (−2, −5)."},
+{cat:"Algebraic Manipulation",p:null,q:"If (2x + 3)(x − 4) = 2x² + bx − 12, what is the value of b?",o:["−11","−5","5","11"],a:1,e:"Expand: 2x² − 8x + 3x − 12 = 2x² − 5x − 12. So b = −5."},
+{cat:"Rational Equations",p:null,q:"If 1/x + 1/3 = 5/6, what is the value of x?",o:["2","3","4","6"],a:0,e:"Subtract 1/3 from both sides: 1/x = 5/6 − 2/6 = 3/6 = 1/2. Therefore x = 2."},
+{cat:"Data Analysis — Percent",p:"In a school of 1,200 students, 45% participate in at least one extracurricular activity. Of those students, 60% participate in sports.",q:"How many students participate in sports?",o:["270","324","378","540"],a:1,e:"Students in extracurriculars = 0.45 × 1,200 = 540. Students in sports = 0.60 × 540 = 324."},
+{cat:"Statistics — Standard Deviation Concept",p:null,q:"Two classes took the same test. Class A had scores: 70, 72, 74, 76, 78 (mean = 74). Class B had scores: 50, 62, 74, 86, 98 (mean = 74). Which statement is true?",o:["Class A has a greater standard deviation than Class B","Both classes have the same standard deviation","Class B has a greater standard deviation than Class A","Standard deviation cannot be compared between classes"],a:2,e:"Both classes have the same mean (74), but Class B's scores are much more spread out (ranging from 50 to 98) compared to Class A's tightly clustered scores (70 to 78). Standard deviation measures spread — Class B has greater spread, therefore a greater standard deviation."}
+];
+
+// Fix the duplicate option key issue in M2 (questions 5 and 7 had it)
+M2[4] = {cat:"Quadratic — Word Problems",p:null,q:"A ball is thrown upward. Its height h in feet after t seconds is modeled by h = −16t² + 48t + 5. What is the height of the ball at t = 2?",o:["5 ft","21 ft","37 ft","53 ft"],a:2,e:"h = −16(2²) + 48(2) + 5 = −64 + 96 + 5 = 37 feet."};
+M2[6] = {cat:"Statistics — Mean from Data",p:"A teacher recorded quiz scores. The distribution: Score 2: 3 students, Score 3: 5 students, Score 4: 8 students, Score 5: 4 students.",q:"What is the mean score?",o:["3.55","3.65","3.75","3.85"],a:1,e:"Total points = 2(3)+3(5)+4(8)+5(4) = 6+15+32+20 = 73. Total students = 20. Mean = 73/20 = 3.65."};
+M2[7] = {cat:"Statistics — Missing Value",p:null,q:"A set of 6 values has a mean of 12. Five of the values are: 8, 10, 14, 15, and 13. What is the sixth value?",o:["10","12","14","16"],a:1,e:"Sum of all 6 = 6 × 12 = 72. Known sum = 8+10+14+15+13 = 60. Missing = 72 − 60 = 12."};
+
+// ═══════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════
+const MODULES = [
+  {key:'rw1', label:'Module 1 — Reading & Writing', sub:'Section 1 of 4', qs:RW1, mins:32, calc:false},
+  {key:'rw2', label:'Module 2 — Reading & Writing', sub:'Section 2 of 4', qs:RW2, mins:32, calc:false},
+  {key:'m1',  label:'Module 1 — Math',               sub:'Section 3 of 4 · No Calculator', qs:M1,  mins:35, calc:false},
+  {key:'m2',  label:'Module 2 — Math',               sub:'Section 4 of 4 · Calculator OK',  qs:M2,  mins:35, calc:true}
+];
+const BREAKS = [
+  {after:'rw1', title:'Module 1 Complete', icon:'📖', msg:'You\'ve finished Reading & Writing Module 1. Continue to Module 2.', btn:'Continue to Module 2 →'},
+  {after:'rw2', title:'Halfway There — 10-Minute Break', icon:'☕', msg:'You\'ve completed both Reading & Writing modules. Take up to 10 minutes before the Math section.', btn:'Continue to Math →'},
+  {after:'m1',  title:'Math Module 1 Complete', icon:'🔢', msg:'No-calculator section complete. Continue to Math Module 2 — calculator allowed.', btn:'Continue to Module 2 →'}
+];
+
+let timed = true;
+let modIdx = 0;
+let qIdx   = 0;
+let answers = {rw1:[], rw2:[], m1:[], m2:[]};
+let timers  = {};
+let secs    = {};
+const LETTERS = ['A','B','C','D'];
+
+// Init answers
+MODULES.forEach(m => { answers[m.key] = new Array(m.qs.length).fill(null); secs[m.key] = m.mins * 60; });
+
+// ═══════════════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById('screen-'+id).classList.add('active'); window.scrollTo(0,0); }
+
+function startTest(){
+  timed = document.querySelector('input[name="mode"]:checked').value === 'timed';
+  modIdx = 0; qIdx = 0;
+  enterModule(0);
+}
+
+function enterModule(mi){
+  modIdx = mi; qIdx = 0;
+  const m = MODULES[mi];
+  document.getElementById('mod-sub').textContent = m.sub;
+  document.getElementById('mod-title').textContent = m.label;
+  document.getElementById('mod-plbl').textContent = (m.key.startsWith('m')) ? 'Context' : 'Passage';
+  const cb = document.getElementById('calc-badge');
+  cb.style.display = m.calc ? 'inline-block' : 'none';
+  showScreen('mod');
+  renderQ();
+  const td = document.getElementById('mod-timer');
+  if(timed){ td.textContent = fmt(secs[m.key]); td.classList.remove('warn'); startTick(m.key); }
+  else { td.textContent = 'Practice'; }
+}
+
+function startTick(key){
+  if(timers[key]) clearInterval(timers[key]);
+  const td = document.getElementById('mod-timer');
+  timers[key] = setInterval(()=>{
+    if(modIdx >= MODULES.length || MODULES[modIdx].key !== key){ clearInterval(timers[key]); return; }
+    secs[key]--;
+    td.textContent = fmt(secs[key]);
+    if(secs[key] <= 120) td.classList.add('warn');
+    if(secs[key] <= 0){ clearInterval(timers[key]); submitModule(); }
+  }, 1000);
+}
+
+function fmt(s){ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+
+function renderQ(){
+  const m = MODULES[modIdx];
+  const q = m.qs[qIdx];
+  const ans = answers[m.key];
+  document.getElementById('mod-qnum').textContent = `Question ${qIdx+1} of ${m.qs.length}`;
+  document.getElementById('mod-qcat').textContent = q.cat;
+  document.getElementById('mod-prog').style.width = ((qIdx+1)/m.qs.length*100)+'%';
+  const pc = document.getElementById('mod-pc');
+  const pt = document.getElementById('mod-pt');
+  if(q.p){ pc.style.display='block'; pt.textContent=q.p; } else { pc.style.display='none'; }
+  document.getElementById('mod-qt').innerHTML = q.q.replace(/\n/g,'<br>');
+  const oc = document.getElementById('mod-opts');
+  oc.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const d=document.createElement('div');
+    d.className='opt'+(ans[qIdx]===i?' sel':'');
+    d.innerHTML=`<div class="ol">${LETTERS[i]}</div><div class="otext">${opt}</div>`;
+    d.onclick=()=>pick(qIdx,i);
+    oc.appendChild(d);
+  });
+  const dc = document.getElementById('mod-dots');
+  dc.innerHTML='';
+  m.qs.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='dot'+(ans[i]!==null?' ans':'')+(i===qIdx?' cur':'');
+    d.textContent=i+1;
+    d.onclick=()=>{ qIdx=i; renderQ(); };
+    dc.appendChild(d);
+  });
+  const exDiv = document.getElementById('mod-explain');
+  const ua = ans[qIdx];
+  if(ua !== null && ua !== q.a){
+    exDiv.innerHTML = `<div class="explain"><strong>✗ Incorrect.</strong> The correct answer is <strong>${LETTERS[q.a]}) ${q.o[q.a]}</strong><br><strong>How to get it:</strong> ${q.e}</div>`;
+  } else if(ua !== null && ua === q.a){
+    exDiv.innerHTML = `<div class="explain" style="background:#f0fdf4;border-color:#86efac;color:#166534"><strong>✓ Correct!</strong></div>`;
+  } else {
+    exDiv.innerHTML = '';
+  }
+  document.getElementById('mod-prev').style.visibility = qIdx===0?'hidden':'visible';
+  const nb = document.getElementById('mod-next');
+  if(qIdx===m.qs.length-1){ nb.textContent='Submit Module →'; nb.onclick=()=>submitModule(); }
+  else { nb.textContent='Next →'; nb.onclick=()=>navQ(1); }
+}
+
+function pick(qi,oi){
+  answers[MODULES[modIdx].key][qi]=oi;
+  renderQ();
+}
+
+function navQ(d){
+  const m = MODULES[modIdx];
+  qIdx = Math.max(0, Math.min(m.qs.length-1, qIdx+d));
+  renderQ();
+}
+
+function submitModule(){
+  const key = MODULES[modIdx].key;
+  if(timers[key]) clearInterval(timers[key]);
+  const breakDef = BREAKS.find(b=>b.after===key);
+  if(breakDef){
+    const ans = answers[key];
+    const done = ans.filter(a=>a!==null).length;
+    const total = MODULES[modIdx].qs.length;
+    document.getElementById('break-icon').textContent = breakDef.icon;
+    document.getElementById('break-title').textContent = breakDef.title;
+    document.getElementById('break-msg').textContent = breakDef.msg;
+    document.getElementById('break-btn').textContent = breakDef.btn;
+    document.getElementById('break-stats').innerHTML = `Answered: <strong>${done} / ${total}</strong><br>Skipped: <strong>${total-done}</strong>`;
+    showScreen('break');
+  } else {
+    showResults();
+  }
+}
+
+function continueFromBreak(){
+  modIdx++;
+  enterModule(modIdx);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  SCORING & RESULTS
+// ═══════════════════════════════════════════════════════════════
+function calcCorrect(key){
+  const qs = MODULES.find(m=>m.key===key).qs;
+  return answers[key].reduce((n,a,i)=>n+(a===qs[i].a?1:0),0);
+}
+
+function scaled(correct, total){ return Math.round(200+(correct/total)*600); }
+
+function showResults(){
+  const rwC  = calcCorrect('rw1') + calcCorrect('rw2');
+  const mC   = calcCorrect('m1')  + calcCorrect('m2');
+  const rwT  = RW1.length + RW2.length;
+  const mT   = M1.length  + M2.length;
+  const rwS  = scaled(rwC, rwT);
+  const mS   = scaled(mC,  mT);
+  document.getElementById('tscore').textContent = rwS + mS;
+  document.getElementById('rw-sv').textContent  = rwS;
+  document.getElementById('m-sv').textContent   = mS;
+  setTimeout(()=>{
+    document.getElementById('rw-sb').style.width = ((rwS-200)/600*100)+'%';
+    document.getElementById('m-sb').style.width  = ((mS -200)/600*100)+'%';
+  },150);
+
+  // Performance by category
+  buildPerfGrid();
+
+  // Review sections
+  buildRev('rev-rw1','📖 Module 1 — Reading &amp; Writing','rw1',RW1);
+  buildRev('rev-rw2','📖 Module 2 — Reading &amp; Writing','rw2',RW2);
+  buildRev('rev-m1', '🔢 Module 1 — Math (No Calculator)', 'm1', M1);
+  buildRev('rev-m2', '🔢 Module 2 — Math (Calculator)',    'm2', M2);
+
+  showScreen('results');
+}
+
+function buildPerfGrid(){
+  const grid = document.getElementById('perf-grid');
+  // Group by category for each section
+  const sections = [
+    {label:'R&W Module 1', key:'rw1', qs:RW1},
+    {label:'R&W Module 2', key:'rw2', qs:RW2},
+    {label:'Math Module 1', key:'m1', qs:M1},
+    {label:'Math Module 2', key:'m2', qs:M2}
+  ];
+  grid.innerHTML = '';
+  sections.forEach(sec=>{
+    const cats = {};
+    sec.qs.forEach((q,i)=>{
+      const short = q.cat.split('—')[0].trim().split(' ').slice(0,3).join(' ');
+      if(!cats[short]) cats[short]={c:0,t:0};
+      cats[short].t++;
+      if(answers[sec.key][i]===q.a) cats[short].c++;
+    });
+    const card = document.createElement('div');
+    card.className='perf-card';
+    const total = sec.qs.length;
+    const correct = sec.qs.reduce((n,q,i)=>n+(answers[sec.key][i]===q.a?1:0),0);
+    let html = `<div class="pc-title">${sec.label} — ${correct}/${total} correct</div>`;
+    Object.entries(cats).forEach(([cat,{c,t}])=>{
+      const color = c===t?'var(--green)':(c>=t/2?'var(--yellow)':'var(--red)');
+      html+=`<div class="perf-row"><span class="pr-cat">${cat}</span><span class="pr-score" style="color:${color}">${c}/${t}</span></div>`;
+    });
+    card.innerHTML = html;
+    grid.appendChild(card);
+  });
+}
+
+function buildRev(elId, title, key, qs){
+  const el = document.getElementById(elId);
+  const correct = qs.reduce((n,q,i)=>n+(answers[key][i]===q.a?1:0),0);
+  el.innerHTML = `<div class="rev-hdr" onclick="toggleRev('${elId}-body')">
+    <h3>${title} — <span style="color:var(--green)">${correct}</span>/${qs.length} correct</h3>
+    <span class="rev-toggle" id="${elId}-toggle">Show ▼</span>
+  </div>
+  <div class="rev-body hidden" id="${elId}-body"></div>`;
+  const body = document.getElementById(elId+'-body');
+  qs.forEach((q,i)=>{
+    const ua=answers[key][i], ca=q.a;
+    const ok=ua===ca, sk=ua===null;
+    const badge = sk?'<span class="badge bsk">Skipped</span>':ok?'<span class="badge bc">✓ Correct</span>':'<span class="badge bw">✗ Incorrect</span>';
+    const shortQ = q.q.replace(/\n/g,' ').slice(0,100)+(q.q.length>100?'…':'');
+    const yourAns = sk?`<span class="ry">Your answer: <strong>—</strong></span>`:`<span class="ry${ok?' ok':''}">Your answer: <strong>${LETTERS[ua]}) ${q.o[ua]}</strong></span>`;
+    const corrAns = ok?'':`<span class="rc">Correct: <strong>${LETTERS[ca]}) ${q.o[ca]}</strong></span>`;
+    const explain = (!ok)?`<div class="explain"><strong>Explanation:</strong> ${q.e}</div>`:'';
+    body.innerHTML += `<div class="ritem">
+      <div class="rih"><span class="rqn">Q${i+1} · ${q.cat}</span>${badge}</div>
+      <div class="rqt">${shortQ}</div>
+      <div class="rans">${yourAns}${corrAns}</div>
+      ${explain}
+    </div>`;
+  });
+}
+
+function toggleRev(bodyId){
+  const body = document.getElementById(bodyId);
+  const toggle = document.getElementById(bodyId.replace('-body','-toggle'));
+  const hidden = body.classList.toggle('hidden');
+  toggle.textContent = hidden ? 'Show ▼' : 'Hide ▲';
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.gtab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.guide-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('guide-'+tab).classList.add('active');
+  const idx = ['rw','math','strategy'].indexOf(tab);
+  document.querySelectorAll('.gtab')[idx].classList.add('active');
+}
+</script>
+</body>
+</html>
